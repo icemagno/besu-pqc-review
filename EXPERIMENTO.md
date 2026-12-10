@@ -35,11 +35,23 @@ docker build -t besu-pqc/liboqs-toolchain:0.15.0 tools/liboqs
 docker run --rm -v "$PWD:/repo:ro" -v besu-pqc-gradle:/root/.gradle \
   besu-pqc/liboqs-toolchain:0.15.0 sh /repo/tools/run-tests.sh B2.2 \
   :crypto:algorithms:test :ethereum:core:test --tests 'org.hyperledger.besu.ethereum.mainnet.*'
+# testes funcionais (suítes completas do Besu nos 3 módulos alterados)
+docker run --rm -v "$PWD:/repo:ro" -v besu-pqc-gradle:/root/.gradle \
+  besu-pqc/liboqs-toolchain:0.15.0 sh /repo/tools/run-tests.sh B2.2 \
+  --continue :crypto:algorithms:test :ethereum:core:test :besu:test
 # métricas
 python tools/coletar_evidencias.py
+python tools/contar_codigo_efetivo.py
+# nó com a configuração do projeto (run/), a partir de um checkout da tag
+./gradlew installDist -x checkSpdxHeader -x compileSolidity -x checkLicenses --dependency-verification=off
+docker build -f run/Dockerfile -t besu-pqc:B2.2 .
+sh tools/verificar_no.sh B2.2 --pqc-signature-algorithm=Falcon-512
 ```
 
-Compilação local (JDK 17): `./gradlew installDist -x checkSpdxHeader -x compileSolidity --dependency-verification=off`.
+No Git Bash (Windows), use `MSYS_NO_PATHCONV=1` e `$(pwd -W)` no lugar de `$PWD` nos `docker run`.
+Compilação local (JDK 17): `./gradlew installDist -x checkSpdxHeader -x compileSolidity -x checkLicenses
+--dependency-verification=off`. O `-x checkLicenses` é necessário em B1/B2, porque o jar local da
+liboqs-java não declara licença (diário, seção 10.2).
 
 ## Relação com o repositório original
 

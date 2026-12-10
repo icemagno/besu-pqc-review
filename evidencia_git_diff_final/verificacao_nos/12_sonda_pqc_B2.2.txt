@@ -1,0 +1,11 @@
+Sonda: tools/sonda/Sonda.java, compilada contra a distribuicao do estado B2.2 (installDist, commit f95ef34828422d35c5d9467b605a958b6a51eba4)
+Ativa cada provider pelo PqcProviderRegistry, gera chave, assina, verifica e verifica assinatura adulterada.
+
+--- (1) toolchain besu-pqc/liboqs-toolchain:0.15.0, LD_LIBRARY_PATH=/out/native (liboqs 0.15.0 nativa presente):
+ML-DSA-44 pk=1312 sig=2420 valida=true adulterada=false
+Falcon-512 pk=897 sig=656 valida=true adulterada=false
+
+--- (2) imagem do no besu-pqc:B2.2 (run/Dockerfile, sem liboqs nativa):
+Exception in thread "main" java.lang.UnsatisfiedLinkError: /tmp/oqs-native-lib10095089562276628996/liboqs-jni.so: liboqs.so.9: cannot open shared object file: No such file or directory
+	at java.base/jdk.internal.loader.NativeLibraries.load(Native Method)
+	at java.base/jdk.internal.loader.NativeLibraries$NativeLibraryImpl.open(Unknown Source)

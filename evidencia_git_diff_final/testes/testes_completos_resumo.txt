@@ -1,0 +1,5 @@
+B0 exit=1 duracao=566s
+B1.1 exit=1 duracao=620s
+B1.2 exit=1 duracao=605s
+B2.1 exit=1 duracao=591s
+B2.2 exit=1 duracao=588s

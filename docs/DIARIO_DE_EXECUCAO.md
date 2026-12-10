@@ -386,9 +386,20 @@ Testes modificados na troca: 1 em cada cenário.
 
 ### 8.2 Leitura dos resultados
 
-1. **Integração inicial: o AAAC custa mais.** São 11 arquivos Java e 761 linhas, contra 6 e 299 (−83% e
-   −155% pelas fórmulas do Guia). As abstrações (interface, registro/SPI, codec, adaptador ECDSA) têm custo
-   próprio. Isso contradiz a Tabela 3 do manuscrito, que mostrava redução já na integração inicial.
+1. **Integração inicial: o AAAC afeta mais arquivos e linhas, por razões identificáveis.** São 11 arquivos
+   Java e 761 linhas, contra 6 e 299 (−83% e −155% pelas fórmulas do Guia). Só na produção, em linhas de
+   código efetivo (sem comentários, Javadoc, cabeçalho de licença, linhas em branco, `import` e
+   `package`; `tools/contar_codigo_efetivo.py`), são 208 contra 79. As 129 linhas a mais se dividem em:
+   - **45 do adaptador ECDSA**, uma funcionalidade a mais que a missão exige e que o B1 não tem;
+   - **84 da estrutura do framework** (interface, registro e codec) **e da redistribuição de funções entre
+     arquivos**. A estrutura reorganiza funções que o B1 também tem (estado de ativação, extração da
+     evidência) e acrescenta descoberta por SPI, política de admissibilidade, faixa de tamanhos por
+     provider e codificador. A tabela por papel está em `docs/RESULTADO_FINAL_COMPARATIVO.md`, seção 3.3.
+
+   A estrutura é custo fixo de adoção: não muda na troca (B2.1→B2.2 não toca em interface, registro nem
+   codec). Não é ineficiência, mas o dado também não autoriza dizer que o AAAC reduz linhas na integração
+   inicial, como fazia a Tabela 3 do manuscrito, nem que o custo já se pagou. O acumulado efetivo
+   (inicial + troca) é 145 no B1 e 248 no B2 (203 sem o ECDSA), e não há segunda troca medida.
 2. **Evolução: o AAAC isola o núcleo.** Na troca para Falcon, o B1 reeditou os 3 arquivos de produção
    preexistentes do Besu (`BesuCommand`, `SignatureAlgorithmFactory`, `BlockHeaderValidator`). O B2 não
    reeditou nenhum (redução de 100%) e mudou 1 arquivo de produção (`FalconProvider`, novo) mais 1 linha
@@ -397,12 +408,13 @@ Testes modificados na troca: 1 em cada cenário.
    zero. Pontos de produção dependentes do algoritmo fora da classe do algoritmo: B1 = 3 em cada estado;
    B2 = 0.
 4. **A superfície textual não cai na proporção do manuscrito.** Considerando todos os `*.java`, a troca
-   custou 189 linhas no B1 e 167 no B2 (redução de 11,6%). Só na produção, 115 contra 71 (38,3%). Os
-   97,3% do manuscrito vinham da troca de uma string num stub vazio.
+   custou 189 linhas no B1 e 167 no B2 (redução de 11,6%). Só na produção, 115 contra 71 (38,3%); em código
+   efetivo de produção, 66 contra 40 (39,4%). Os 97,3% do manuscrito vinham da troca de uma string num stub vazio.
 
 **Conclusão para o artigo:** a hipótese central (a evolução fica confinada à fronteira, sem reabrir o
-núcleo) se sustenta com implementação real e simétrica. A afirmação de redução grande de linhas e de
-arquivos na integração inicial não se sustenta.
+núcleo) se sustenta com implementação real e simétrica. Não se sustenta a afirmação de que a integração
+inicial afeta menos linhas e arquivos: o AAAC afeta mais, e a diferença se explica pelo adaptador ECDSA e
+pelo custo fixo da estrutura do framework (item 1).
 
 ---
 
@@ -411,8 +423,10 @@ arquivos na integração inicial não se sustenta.
 1. A evidência PQC **não participa do consenso** e nenhum validador a produz em operação. O nó funciona
    normalmente com o recurso desligado, que é o padrão. Isso segue a missão ("não precisa participar do
    consenso").
-2. A criptografia é real (liboqs 0.15.0 via JNI), mas exercitada **apenas nos testes unitários**, em
-   Linux. A imagem Docker de execução não inclui a liboqs nativa.
+2. A criptografia é real (liboqs 0.15.0 via JNI), mas exercitada **apenas nos testes unitários** e numa
+   sonda sobre a distribuição compilada, em Linux com a liboqs nativa. A imagem de execução do nó
+   (`run/Dockerfile`) não inclui a `liboqs.so.9`: o nó sobe e aceita a opção, mas qualquer operação PQC
+   falha com `UnsatisfiedLinkError` (seção 10.3). Vale igualmente para B1 e B2.
 3. A **mensagem assinada** (R3) é um hash de 32 bytes de campos do cabeçalho, sem o `extraData`. A
    evidência vai no sufixo do `extraData` (R4), formato próprio do experimento e incompatível com o
    `extraData` do IBFT2 se fosse ligado em rede.
@@ -422,3 +436,125 @@ arquivos na integração inicial não se sustenta.
 5. As métricas são de superfície textual (`git diff`), não de esforço ou de risco.
 6. **Desempenho não foi medido** neste experimento (fora da missão). As Tabelas 1 e 2 do manuscrito vêm de
    outro trabalho.
+
+---
+
+## 10. Pendências da parte de implementação: testes funcionais, nós e planilha (2026-12-10)
+
+A missão pede, para cada estado: compilar, executar, confirmar que funciona e "rodar nossos testes
+funcionais", e, para o B1, uma planilha "Arquivo | Motivo". Nenhum teste funcional foi entregue pela
+coordenação. Por decisão do responsável pela implementação, os **testes funcionais são as suítes de
+testes do próprio Besu** nos três módulos alterados pelo experimento (`crypto:algorithms`,
+`ethereum:core`, `besu`). Nenhum estado congelado (tags) foi alterado nesta etapa. As ferramentas e os
+documentos novos ficam só no `main`.
+
+### 10.1 Suítes completas de testes do Besu
+
+Comando, em cada estado (clone limpo do commit da tag, Linux, liboqs 0.15.0):
+
+```
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/repo:ro" -v besu-pqc-gradle:/root/.gradle \
+  besu-pqc/liboqs-toolchain:0.15.0 sh /repo/tools/run-tests.sh <tag> \
+  --continue :crypto:algorithms:test :ethereum:core:test :besu:test
+```
+
+| Estado | `crypto:algorithms` | `ethereum:core` | `besu` |
+|---|---|---|---|
+| B0 | 116, 0 falhas | 937, 0 falhas, 122 ignorados | 713, 1 falha (a) |
+| B1.1 | 120, 0 falhas | 941, 0 falhas, 122 ignorados | 713, 2 falhas (a, b) |
+| B1.2 | 124, 0 falhas | 941, 0 falhas, 122 ignorados | 713, 2 falhas (a, b) |
+| B2.1 | 129, 0 falhas | 941, 0 falhas, 122 ignorados | 713, 2 falhas (a, b) |
+| B2.2 | 133, 0 falhas | 945, 0 falhas, 122 ignorados | 713, 2 falhas (a, b) |
+
+Para identificar as falhas, o `tools/run-tests.sh` passou a listar o nome e a mensagem de cada caso que
+falha. Depois o `BesuCommandTest` foi rodado isoladamente em B0, B1.1 e B2.2:
+
+- **(a) `posBlockCreationMaxTimeOutOfAllowedRange`.** Falha também no B0, que é o Besu sem alteração. O
+  teste espera "≤" na mensagem e recebe "?". Hipótese: locale do contêiner sem UTF-8. **Confirmada:** com
+  `-e LC_ALL=C.UTF-8 -e LANG=C.UTF-8`, o `BesuCommandTest` do B0 passa 348/348. É uma falha do ambiente.
+- **(b) `tomlThatConfiguresEverythingExceptPermissioningToml`.** Falha em B1.1, B1.2, B2.1 e B2.2 com
+  `Expecting empty but was: ["--pqc-signature-algorithm"]`. O Besu exige que toda opção de CLI conste no
+  recurso de teste `besu/src/test/resources/everything_config.toml`. A opção nova não foi incluída. É uma
+  **regressão real e idêntica nos dois cenários**. A correção seria 1 linha nesse arquivo em B1.1 e B2.1,
+  mas os estados estão congelados, então ela fica registrada e não foi aplicada. Como é igual nos dois
+  cenários, não altera a comparação.
+
+Os 122 testes ignorados de `ethereum:core` são os mesmos em todos os estados, inclusive no B0.
+
+Arquivos: `evidencia_git_diff_final/testes/testes_completos_<tag>.txt`, `testes_completos_resumo.txt`,
+`BesuCommandTest_<tag>.txt`, `BesuCommandTest_B0_LC_ALL_C.UTF-8.txt`.
+
+### 10.2 Nós com a configuração do projeto (`run/`)
+
+Imagens: em cada estado, `installDist` numa worktree do commit da tag
+(`c:\Magno\Projetos\besu-pqc-v2-wt\<tag>`), depois `docker build -f run/Dockerfile -t besu-pqc:<tag> .`.
+
+Ocorrências:
+
+1. A primeira tentativa de `installDist` em B1/B2 falhou na tarefa `checkLicenses`: o jar local
+   `liboqs-java-0.3.0.jar` não declara licença (`No license found`). É uma checagem de empacotamento, não
+   de código. O build foi refeito com `-x checkLicenses`, como já se fazia com `-x checkSpdxHeader`. O B0
+   não depende do jar.
+2. A primeira rodada de verificação falhou em todos os estados, inclusive no B0, que antes tinha passado.
+   A causa foi o Git Bash convertendo `/etc/besu/...` em caminho do Windows nos argumentos do
+   `docker run`. Correção no `tools/verificar_no.sh`: `export MSYS_NO_PATHCONV=1`. O filtro de log
+   também passou a mostrar linhas de PQC e liboqs.
+
+Resultados (`tools/verificar_no.sh <tag> [--pqc-signature-algorithm=<alg>]`; porta 18545):
+
+| Estado | Opção | Resultado |
+|---|---|---|
+| B0, B1.1, B1.2, B2.1, B2.2 | nenhuma | sobe; `besu/v23.4.1/linux-x86_64/openjdk-java-17`, chainId `0x21d2`, net 8658, bloco 0 |
+| B1.1 | ML-DSA-44 | sobe, RPC responde |
+| B1.2 | Falcon-512 | sobe, RPC responde |
+| B2.1 | ML-DSA-44 | sobe, RPC responde |
+| B2.2 | Falcon-512 / ML-DSA-44 / ECDSA-secp256k1 | sobe, RPC responde (os três) |
+| B1.1 | Falcon-512 | recusado: `Unsupported --pqc-signature-algorithm: Falcon-512 (supported: ML-DSA-44)` |
+| B1.2 | ML-DSA-44 | recusado: `Unsupported ... ML-DSA-44 (supported: Falcon-512)` |
+| B2.1 | Falcon-512 | recusado: `Algorithm Falcon-512 is not admissible (admissible: [ECDSA-secp256k1, ML-DSA-44])` |
+| B2.2 | SLH-DSA | recusado: `... not admissible (admissible: [ECDSA-secp256k1, Falcon-512, ML-DSA-44])` |
+| B0 | ML-DSA-44 | recusado: `Unknown option` |
+
+A rede tem 4 validadores IBFT2 e só um nó roda, então nenhum bloco é produzido (bloco 0). Isso confirma
+partida, leitura da opção e configuração, mas não exercita a validação da evidência em operação.
+
+Arquivos: `evidencia_git_diff_final/verificacao_nos/10_verificacao_nos.txt` e
+`10_verificacao_nos_negativos.txt`. Linhas de log de depuração do RPC e de carga de bibliotecas nativas
+opcionais do Besu (`JsonRpcExecutor`, `NativeLibrary`) foram filtradas.
+
+### 10.3 Sonda: a criptografia na distribuição compilada e na imagem do nó
+
+Como nenhum bloco é produzido, foi escrita uma sonda (`tools/sonda/Sonda.java`). Compilada contra a
+distribuição do B2.2, ela ativa cada provider pelo `PqcProviderRegistry`, gera chave, assina, verifica e
+tenta verificar uma assinatura adulterada.
+
+- Toolchain com a liboqs nativa (`LD_LIBRARY_PATH=/out/native`): ML-DSA-44 (pk 1312, sig 2420) e
+  Falcon-512 (pk 897, sig ~656) dão `valida=true adulterada=false`.
+- Imagem do nó `besu-pqc:B2.2`: `UnsatisfiedLinkError: ... liboqs-jni.so: liboqs.so.9: cannot open shared
+  object file`. O jar traz a `liboqs-jni.so`, mas ela depende da `liboqs.so.9`, que o `run/Dockerfile`
+  (congelado desde o B0) não instala. As imagens do B1 usam o mesmo jar e a mesma base, então a limitação
+  vale igualmente para os dois cenários. Não foi corrigida para não alterar os estados congelados.
+
+Arquivo: `evidencia_git_diff_final/verificacao_nos/12_sonda_pqc_B2.2.txt`.
+
+### 10.4 Planilha Arquivo | Motivo
+
+`evidencia_git_diff_final/09_planilha_arquivo_motivo.md` e `.csv` (separador `;`, UTF-8 com BOM, para
+Excel): uma linha por arquivo alterado nas 4 comparações. A lista confere exatamente com
+`git diff --name-only` em cada comparação.
+
+### 10.5 Código efetivo
+
+`tools/contar_codigo_efetivo.py` conta, no código de produção, as linhas brutas e as de código efetivo
+(sem comentários, Javadoc, cabeçalho de licença, linhas em branco, `import` e `package`). A saída está em
+`evidencia_git_diff_final/11_codigo_efetivo_producao.txt` e alimenta a seção 8.2 e a seção 3.3 de
+`docs/RESULTADO_FINAL_COMPARATIVO.md`.
+
+Correções de leitura feitas nesta etapa, antes de qualquer envio:
+
+- Uma conta feita durante a análise, que dizia que, com a mesma função, o B2 escreve menos (124 × 148),
+  **estava errada**. O `BlockHeaderValidator` do B2 é menor porque a extração da evidência foi para o
+  codec. A conta foi descartada e não entrou em nenhum documento.
+- Um valor de código efetivo da troca dito durante a análise (62 × 40) não se reproduz. O valor da
+  ferramenta é **66 × 40**.
+- O comparativo dizia "testes do Besu sem regressão". Isso foi corrigido com os resultados de 10.1.

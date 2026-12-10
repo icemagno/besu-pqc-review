@@ -1,0 +1,28 @@
+== B0 -> B1.1 (producao: */src/main/*.java)
+  bruto +  15 -  0 =   15 | efetivo +  14 -  0 =   14 | besu/src/main/java/org/hyperledger/besu/cli/BesuCommand.java
+  bruto +  60 -  0 =   60 | efetivo +  17 -  0 =   17 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/MLDSASigner.java
+  bruto +  20 -  0 =   20 | efetivo +  10 -  0 =   10 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java
+  bruto +  52 -  1 =   53 | efetivo +  37 -  1 =   38 | ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidator.java
+  TOTAL bruto 148 (+147 -1) | efetivo 79 (+78 -1)
+
+== B0 -> B2.1 (producao: */src/main/*.java)
+  bruto +  16 -  0 =   16 | efetivo +  14 -  0 =   14 | besu/src/main/java/org/hyperledger/besu/cli/BesuCommand.java
+  bruto +  82 -  0 =   82 | efetivo +  45 -  0 =   45 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/ECDSAProvider.java
+  bruto +  71 -  0 =   71 | efetivo +  40 -  0 =   40 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/MLDSAProvider.java
+  bruto +  94 -  0 =   94 | efetivo +  37 -  0 =   37 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/PqcEvidenceCodec.java
+  bruto + 101 -  0 =  101 | efetivo +  37 -  0 =   37 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/PqcProviderRegistry.java
+  bruto +  89 -  0 =   89 | efetivo +  12 -  0 =   12 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/PqcSignatureProvider.java
+  bruto +  36 -  1 =   37 | efetivo +  22 -  1 =   23 | ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidator.java
+  TOTAL bruto 490 (+489 -1) | efetivo 208 (+207 -1)
+
+== B1.1 -> B1.2 (producao: */src/main/*.java)
+  bruto +   4 -  4 =    8 | efetivo +   4 -  4 =    8 | besu/src/main/java/org/hyperledger/besu/cli/BesuCommand.java
+  bruto +  60 -  0 =   60 | efetivo +  17 -  0 =   17 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/FalconSigner.java
+  bruto +  11 - 11 =   22 | efetivo +   9 -  9 =   18 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java
+  bruto +  13 - 12 =   25 | efetivo +  12 - 11 =   23 | ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidator.java
+  TOTAL bruto 115 (+88 -27) | efetivo 66 (+42 -24)
+
+== B2.1 -> B2.2 (producao: */src/main/*.java)
+  bruto +  71 -  0 =   71 | efetivo +  40 -  0 =   40 | crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/FalconProvider.java
+  TOTAL bruto 71 (+71 -0) | efetivo 40 (+40 -0)
+

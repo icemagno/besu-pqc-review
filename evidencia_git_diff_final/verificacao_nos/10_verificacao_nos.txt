@@ -1,0 +1,297 @@
+== estado: B0  argumentos extras: (nenhum)
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:42:07.777+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:42:14.259+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B1.1  argumentos extras: (nenhum)
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:42:19.824+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:42:26.008+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B1.2  argumentos extras: (nenhum)
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:42:31.336+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:42:37.524+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B2.1  argumentos extras: (nenhum)
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:42:42.224+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:42:48.306+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B2.2  argumentos extras: (nenhum)
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:42:54.112+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:43:00.086+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B1.1  argumentos extras: --pqc-signature-algorithm=ML-DSA-44
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:43:05.856+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:43:11.709+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B1.2  argumentos extras: --pqc-signature-algorithm=Falcon-512
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:43:16.493+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:43:22.408+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B2.1  argumentos extras: --pqc-signature-algorithm=ML-DSA-44
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:43:29.222+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:43:34.817+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B2.2  argumentos extras: --pqc-signature-algorithm=Falcon-512
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:43:39.407+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:43:45.034+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B2.2  argumentos extras: --pqc-signature-algorithm=ML-DSA-44
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:43:50.064+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:43:55.661+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545
+== estado: B2.2  argumentos extras: --pqc-signature-algorithm=ECDSA-secp256k1
+web3_clientVersion: {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version:        {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber:    {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}
+RESULTADO: no em execucao e RPC respondendo
+-- log do no (trechos):
+2026-12-10 14:44:00.636+00:00 | main | INFO  | Besu | Starting Besu
+# Network: Custom genesis file specified                                                           #
+# RPC HTTP APIs: ADMIN,DEBUG,ETH,IBFT,NET,PERM,PLUGINS,QBFT,TRACE,TXPOOL,WEB3                      #
+2026-12-10 14:44:06.232+00:00 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 0.0.0.0:8545

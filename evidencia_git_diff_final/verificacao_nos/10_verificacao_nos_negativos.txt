@@ -1,0 +1,33 @@
+== estado: B1.1  argumentos extras: --pqc-signature-algorithm=Falcon-512
+RESULTADO: FALHA (RPC nao respondeu)
+-- log do no (trechos):
+picocli.CommandLine$ParameterException: Unsupported --pqc-signature-algorithm: Falcon-512 (supported: ML-DSA-44)
+Caused by: picocli.CommandLine$ParameterException: Unsupported --pqc-signature-algorithm: Falcon-512 (supported: ML-DSA-44)
+exit=1
+== estado: B1.2  argumentos extras: --pqc-signature-algorithm=ML-DSA-44
+RESULTADO: FALHA (RPC nao respondeu)
+-- log do no (trechos):
+picocli.CommandLine$ParameterException: Unsupported --pqc-signature-algorithm: ML-DSA-44 (supported: Falcon-512)
+Caused by: picocli.CommandLine$ParameterException: Unsupported --pqc-signature-algorithm: ML-DSA-44 (supported: Falcon-512)
+exit=1
+== estado: B2.1  argumentos extras: --pqc-signature-algorithm=Falcon-512
+RESULTADO: FALHA (RPC nao respondeu)
+-- log do no (trechos):
+picocli.CommandLine$ParameterException: Algorithm Falcon-512 is not admissible (admissible: [ECDSA-secp256k1, ML-DSA-44])
+Caused by: picocli.CommandLine$ParameterException: Algorithm Falcon-512 is not admissible (admissible: [ECDSA-secp256k1, ML-DSA-44])
+Caused by: java.lang.IllegalArgumentException: Algorithm Falcon-512 is not admissible (admissible: [ECDSA-secp256k1, ML-DSA-44])
+	at org.hyperledger.besu.crypto.aaac.PqcProviderRegistry.activate(PqcProviderRegistry.java:82)
+exit=1
+== estado: B2.2  argumentos extras: --pqc-signature-algorithm=SLH-DSA
+RESULTADO: FALHA (RPC nao respondeu)
+-- log do no (trechos):
+picocli.CommandLine$ParameterException: Algorithm SLH-DSA is not admissible (admissible: [ECDSA-secp256k1, Falcon-512, ML-DSA-44])
+Caused by: picocli.CommandLine$ParameterException: Algorithm SLH-DSA is not admissible (admissible: [ECDSA-secp256k1, Falcon-512, ML-DSA-44])
+Caused by: java.lang.IllegalArgumentException: Algorithm SLH-DSA is not admissible (admissible: [ECDSA-secp256k1, Falcon-512, ML-DSA-44])
+	at org.hyperledger.besu.crypto.aaac.PqcProviderRegistry.activate(PqcProviderRegistry.java:82)
+exit=1
+== estado: B0  argumentos extras: --pqc-signature-algorithm=ML-DSA-44
+RESULTADO: FALHA (RPC nao respondeu)
+-- log do no (trechos):
+Unknown option: '--pqc-signature-algorithm=ML-DSA-44'
+exit=1

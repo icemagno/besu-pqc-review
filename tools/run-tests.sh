@@ -18,8 +18,11 @@ for d in sorted(glob.glob('**/build/test-results/test', recursive=True)):
     for p in glob.glob(d+'/*.xml'):
         x=open(p).read(); m=re.search(r'tests="(\d+)" skipped="(\d+)" failures="(\d+)" errors="(\d+)"',x)
         a=list(map(int,m.groups())); t+=a[0];s+=a[1];f+=a[2];e+=a[3]
-        if a[2] or a[3]: bad.append(p.split('/')[-1])
+        if a[2] or a[3]:
+            bad.append(p.split('/')[-1])
+            for tc in re.finditer(r'<testcase name="([^"]*)"[^>]*>\s*<(failure|error) message="([^"]{0,300})',x):
+                bad.append("      - "+tc.group(1)+" :: "+tc.group(3).replace('&quot;','"').replace('&#10;',' '))
     print(f"{d}: testes={t} falhas={f} erros={e} ignorados={s}")
-    for b in bad: print("   FALHOU:", b)
+    for b in bad: print("   FALHOU:" if not b.startswith("      -") else "", b)
 PY
 exit $STATUS

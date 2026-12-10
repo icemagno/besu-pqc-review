@@ -1,0 +1,11 @@
+* 8f7a927 (HEAD -> main) Diario de execucao completo e ferramenta de coleta de evidencias
+| * f95ef34 (tag: B2.2, b2-integracao-aaac) B2.2: troca ML-DSA-44 -> Falcon-512 via AAAC (novo provider)
+| * 604a6d3 (tag: B2.1) B2.1: integracao ML-DSA-44 via AAAC (4 padroes)
+|/  
+| * 90cde57 (tag: B1.2, b1-integracao-direta) B1.2: troca ML-DSA-44 -> Falcon-512 na integracao direta
+| * 2733774 (tag: B1.1) B1.1: integracao direta ML-DSA-44 (sem AAAC)
+|/  
+* 0877308 (tag: B0) B0: especificacao do experimento e diario de execucao
+* 470912e Infraestrutura: executor de testes em Linux sobre commit exato (tools/run-tests.sh)
+* bd1a461 Infraestrutura do experimento (sem alteracao de codigo Java)
+* 4a55f38 (tag: upstream-23.4.1) Hyperledger Besu 23.4.1 (snapshot do upstream)

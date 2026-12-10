@@ -1,0 +1,14 @@
+ .../java/org/hyperledger/besu/cli/BesuCommand.java |  16 ++++
+ crypto/algorithms/build.gradle                     |   1 +
+ .../besu/crypto/aaac/ECDSAProvider.java            |  82 +++++++++++++++++
+ .../besu/crypto/aaac/MLDSAProvider.java            |  71 +++++++++++++++
+ .../besu/crypto/aaac/PqcEvidenceCodec.java         |  94 +++++++++++++++++++
+ .../besu/crypto/aaac/PqcProviderRegistry.java      | 101 +++++++++++++++++++++
+ .../besu/crypto/aaac/PqcSignatureProvider.java     |  89 ++++++++++++++++++
+ ...perledger.besu.crypto.aaac.PqcSignatureProvider |   2 +
+ .../besu/crypto/aaac/ECDSAProviderTest.java        |  57 ++++++++++++
+ .../besu/crypto/aaac/MLDSAProviderTest.java        |  57 ++++++++++++
+ .../besu/crypto/aaac/PqcProviderRegistryTest.java  |  62 +++++++++++++
+ .../ethereum/mainnet/BlockHeaderValidator.java     |  37 +++++++-
+ .../mainnet/BlockHeaderValidatorPqcTest.java       |  95 +++++++++++++++++++
+ 13 files changed, 763 insertions(+), 1 deletion(-)

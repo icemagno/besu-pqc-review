@@ -1,0 +1,11 @@
+16	0	besu/src/main/java/org/hyperledger/besu/cli/BesuCommand.java
+82	0	crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/ECDSAProvider.java
+71	0	crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/MLDSAProvider.java
+94	0	crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/PqcEvidenceCodec.java
+101	0	crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/PqcProviderRegistry.java
+89	0	crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/PqcSignatureProvider.java
+57	0	crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/ECDSAProviderTest.java
+57	0	crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/MLDSAProviderTest.java
+62	0	crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/PqcProviderRegistryTest.java
+36	1	ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidator.java
+95	0	ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java

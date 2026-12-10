@@ -1,4 +1,7 @@
-* 8f7a927 (HEAD -> main) Diario de execucao completo e ferramenta de coleta de evidencias
+* 5035f30 (HEAD -> main) Testes funcionais, verificacao dos nos, planilha e decomposicao do custo inicial
+* cc85a10 Resultado final: comparativo dados antigos x novos
+* f477652 Evidencias git diff (Passos 1-7), metricas da missao e logs de teste dos 5 estados
+* 8f7a927 Diario de execucao completo e ferramenta de coleta de evidencias
 | * f95ef34 (tag: B2.2, b2-integracao-aaac) B2.2: troca ML-DSA-44 -> Falcon-512 via AAAC (novo provider)
 | * 604a6d3 (tag: B2.1) B2.1: integracao ML-DSA-44 via AAAC (4 padroes)
 |/  

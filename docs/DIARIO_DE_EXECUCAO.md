@@ -131,3 +131,294 @@ sobre o commit exato que está sendo medido.
 `docs/ESPECIFICACAO_EXPERIMENTO.md` foi escrito **antes** de qualquer código B1/B2 e entra no
 commit `B0`. Ele fixa os requisitos comuns R1–R7, a variável independente (organização
 arquitetural), os estados, as tags e as métricas. Aprovado pelo responsável em 2026-12-10.
+
+---
+
+## 3. B1.1 — integração direta ML-DSA-44 (2026-12-10)
+
+Branch `b1-integracao-direta`, a partir da tag `B0`. Tag `B1.1` = commit `2733774`.
+
+### 3.1 O que foi implementado (requisitos R1–R6 da especificação)
+
+| Arquivo | Tipo | Conteúdo |
+|---|---|---|
+| `crypto/algorithms/build.gradle` | M | `api files(".../liboqs-java-0.3.0.jar")`; `api` para que o núcleo (`ethereum/core`) também enxergue a liboqs, porque a missão pede o import direto da liboqs no núcleo |
+| `crypto/.../MLDSASigner.java` | A | classe concreta: gera o par de chaves e assina via `org.openquantumsafe.Signature`; constantes fixas de ML-DSA-44 (1312 / 2420 bytes) |
+| `crypto/.../SignatureAlgorithmFactory.java` | M | flag estática `mlDsaEnabled` com `enableMlDsa()`, `disableMlDsa()` e `isMlDsaEnabled()` (específicos de ML-DSA) |
+| `ethereum/core/.../BlockHeaderValidator.java` | M | **núcleo importa `org.openquantumsafe.Signature`** e `MLDSASigner`; depois das regras existentes, `&& (!isMlDsaEnabled() \|\| validateMlDsaEvidence(header))`; `pqcEvidenceMessage()` (R3); extração da evidência com tamanhos de ML-DSA fixos (R4); verificação chamando a liboqs diretamente |
+| `besu/.../BesuCommand.java` | M | opção `--pqc-signature-algorithm`; em `instantiateSignatureAlgorithmFactory()`, `if ("ML-DSA-44".equals(...)) enableMlDsa(); else if (!vazio) erro` |
+| `crypto/.../MLDSASignerTest.java` | A (teste) | tamanhos; verificação real via liboqs; rejeição de mensagem adulterada e de chave de outro par |
+| `ethereum/core/.../BlockHeaderValidatorPqcTest.java` | A (teste) | cabeçalho com evidência válida aceito; evidência de outro bloco rejeitada; sem evidência rejeitado; com PQC desligado, aceito |
+
+### 3.2 Decisões tomadas durante a implementação
+
+1. **Verificação no núcleo, não no `MLDSASigner`.** A primeira versão tinha `MLDSASigner.verify()`.
+   Como a missão pede "importar liboqs diretamente em classes do núcleo", a verificação foi movida para o
+   `BlockHeaderValidator`, que chama a liboqs. O `verify` do `MLDSASigner` foi removido para não deixar
+   código sem uso.
+2. **Diff mínimo no código existente.** A primeira versão do gancho reformatava o `return rules.stream()...`
+   em uma variável, gerando 8 linhas de ruído. Ela foi reescrita para alterar **uma única linha** do
+   código original (`});` → `}) && (...)`). O mesmo critério vale para o B2.
+3. **ErrorProne (`-Werror`)**: `String.getBytes()` sem charset (`DefaultCharset`) quebrou a compilação dos
+   testes. Corrigido com `getBytes(UTF_8)`.
+
+### 3.3 Verificações
+
+- Compilação completa (Windows, JDK 17): `compileJava` OK; `installDist` OK.
+- `besu --help` lista `--pqc-signature-algorithm=<STRING>`.
+- `besu --network=dev --pqc-signature-algorithm=FOO` → `Unsupported --pqc-signature-algorithm: FOO (supported: ML-DSA-44)`.
+- `besu --network=dev --pqc-signature-algorithm=ML-DSA-44` → `Starting Besu` (nó sobe; encerrado após 40 s).
+  O aviso `win32-x86-64/eth_arithmetic.dll not found` é do Besu em Windows e também ocorre no B0.
+- Testes em Linux, sobre o commit exato `27337746beb6f29e60e6787fc01f4c9e5600d751`:
+  ```
+  run-tests.sh HEAD :crypto:algorithms:test :ethereum:core:test --tests 'org.hyperledger.besu.ethereum.mainnet.*'
+  crypto/algorithms: testes=120 falhas=0 erros=0   (116 do B0 + 4 novos)
+  ethereum/core (pacote mainnet): testes=355 falhas=0 erros=0
+  ```
+
+### 3.4 `git diff B0..B1.1` (prévia; a medição oficial é feita no final)
+
+```
+7 files changed, 299 insertions(+), 1 deletion(-)
+15  0  besu/.../cli/BesuCommand.java                         M
+ 1  0  crypto/algorithms/build.gradle                        M
+60  0  crypto/.../MLDSASigner.java                           A
+20  0  crypto/.../SignatureAlgorithmFactory.java             M
+60  0  crypto/.../MLDSASignerTest.java                       A (teste)
+52  1  ethereum/core/.../BlockHeaderValidator.java           M
+91  0  ethereum/core/.../BlockHeaderValidatorPqcTest.java    A (teste)
+```
+
+### 3.5 Limitação registrada
+
+A imagem Docker de execução (`run/Dockerfile`, base `eclipse-temurin:17-jre-jammy`) não inclui a
+liboqs nativa. Com o PQC desligado (padrão), o nó funciona normalmente. Ligar o PQC em produção
+exigiria a biblioteca nativa e um produtor de evidências; isso está fora do escopo da missão ("não
+precisa participar do consenso"). A criptografia real é exercitada pelos testes em Linux.
+
+---
+
+## 4. B1.2 — troca ML-DSA-44 → Falcon-512 na integração direta (2026-12-10)
+
+Tag `B1.2` = commit `90cde57`, filho de `B1.1`.
+
+### 4.1 Consulta prévia à liboqs (`Signature.print_details()`)
+
+```
+ML-DSA-44   pk=1312  sk=2560  assinatura máx.=2420 (fixa)
+Falcon-512  pk=897   sk=1281  assinatura máx.=752  (variável; ~655-660 na prática)
+```
+
+Como a assinatura Falcon tem tamanho variável, a regra de extração da evidência no núcleo teve de ser
+**reescrita**, e não só renomeada: em vez de exigir o tamanho exato, verifica `1..752`.
+
+### 4.2 O que foi alterado (como faria um desenvolvedor na integração direta)
+
+| Arquivo | Tipo | Alteração |
+|---|---|---|
+| `crypto/.../FalconSigner.java` | A | classe concreta nova para Falcon-512 (liboqs) |
+| `crypto/.../SignatureAlgorithmFactory.java` | M | `mlDsaEnabled` / `enableMlDsa` / `disableMlDsa` / `isMlDsaEnabled` → equivalentes Falcon |
+| `ethereum/core/.../BlockHeaderValidator.java` | M | import `MLDSASigner` → `FalconSigner`; gancho → `isFalconEnabled()`/`validateFalconEvidence`; regra de tamanho reescrita (variável); nome do algoritmo e logs |
+| `besu/.../BesuCommand.java` | M | `if ("ML-DSA-44")` → `if ("Falcon-512")`, `enableFalcon()`; descrição e mensagem de erro |
+| `crypto/.../FalconSignerTest.java` | A (teste) | espelho do `MLDSASignerTest` |
+| `ethereum/core/.../BlockHeaderValidatorPqcTest.java` | **M (teste existente modificado)** | passa a usar `FalconSigner` e `enableFalcon()/disableFalcon()`, porque o núcleo só suporta um algoritmo |
+
+Regra R7: `MLDSASigner.java` e `MLDSASignerTest.java` **não foram apagados**. No B1 eles deixam de ser
+usados pelo núcleo, pois a integração direta só comporta o algoritmo fixo no código.
+
+### 4.3 Verificações
+
+- Compilação completa e `installDist` OK (Windows).
+- `--pqc-signature-algorithm=ML-DSA-44` → `Unsupported ... (supported: Falcon-512)`: o ML-DSA deixou de ser
+  selecionável.
+- `--pqc-signature-algorithm=Falcon-512` → `Starting Besu`.
+- Testes em Linux, commit `90cde5701f42d068c42e27eb454e80a68f8bb153`:
+  ```
+  crypto/algorithms: testes=124 falhas=0 erros=0   (120 + 4 FalconSignerTest)
+  ethereum/core (pacote mainnet): testes=355 falhas=0 erros=0
+  ```
+
+### 4.4 `git diff B1.1..B1.2` (prévia)
+
+```
+6 files changed, 155 insertions(+), 34 deletions(-)
+ 4   4  besu/.../cli/BesuCommand.java                         M
+60   0  crypto/.../FalconSigner.java                          A
+11  11  crypto/.../SignatureAlgorithmFactory.java             M
+60   0  crypto/.../FalconSignerTest.java                      A (teste)
+13  12  ethereum/core/.../BlockHeaderValidator.java           M
+ 7   7  ethereum/core/.../BlockHeaderValidatorPqcTest.java    M (teste)
+```
+
+---
+
+## 5. B2.1 — integração ML-DSA-44 via AAAC (2026-12-10)
+
+Branch `b2-integracao-aaac`, a partir da **mesma** tag `B0` do B1 (o B2 não herda nada do B1).
+Tag `B2.1` = commit `604a6d3`.
+
+### 5.1 O que foi implementado: mesmos requisitos R1–R6 do B1, organizados pelos 4 padrões
+
+| Arquivo | Tipo | Padrão AAAC / papel |
+|---|---|---|
+| `crypto/.../aaac/PqcSignatureProvider.java` | A | **Cryptographic Abstraction Boundary**: interface (nome, tamanhos dos artefatos, `newSigner()`, `verify()`) e `Signer` aninhado |
+| `crypto/.../aaac/MLDSAProvider.java` | A | implementação ML-DSA-44; único arquivo do B2.1 que importa a liboqs |
+| `crypto/.../aaac/ECDSAProvider.java` | A | adaptador do ECDSA secp256k1 já existente no Besu (pedido no diagrama da missão: `Signer ← MLDSAProvider / FalconProvider / ECDSAProvider`) |
+| `crypto/.../aaac/PqcProviderRegistry.java` | A | **Crypto-SPI** (descoberta por `ServiceLoader`) + **Evolutionary Compatibility** (só ativa algoritmos em `capacidades ∩ política`; `setPolicy`, `admissible`) |
+| `crypto/.../aaac/PqcEvidenceCodec.java` | A | **Cryptographic Artifact Adapter**: codifica/decodifica a evidência com os tamanhos declarados pelo provider |
+| `crypto/src/main/resources/META-INF/services/...PqcSignatureProvider` | A | registro SPI (`ECDSAProvider`, `MLDSAProvider`) |
+| `crypto/algorithms/build.gradle` | M | a mesma linha de dependência do B1 |
+| `ethereum/core/.../BlockHeaderValidator.java` | M | o mesmo ponto do B1, com o gancho também em **uma única linha** (`&& PqcProviderRegistry.active().map(p -> validatePqcEvidence(p, header)).orElse(true)`); `pqcEvidenceMessage()` idêntico ao B1; **não importa liboqs nem cita algoritmo** |
+| `besu/.../BesuCommand.java` | M | a mesma opção `--pqc-signature-algorithm`; delega para `PqcProviderRegistry.activate(nome)`, sem `if` por algoritmo |
+| testes: `MLDSAProviderTest`, `ECDSAProviderTest`, `PqcProviderRegistryTest` (crypto), `BlockHeaderValidatorPqcTest` (core) | A | equivalentes aos testes do B1, mais os testes do registro e da política |
+
+### 5.2 Decisões e problemas
+
+1. **Nomes conforme a especificação congelada no B0.** A primeira versão da interface chamava-se
+   `SignerProvider` (nome do `implementation_plan.md`). Foi renomeada para `PqcSignatureProvider`, o nome
+   fixado em `docs/ESPECIFICACAO_EXPERIMENTO.md`, antes do commit.
+2. **Código sem uso removido antes do commit**: o método `PqcProviderRegistry.provider(String)` não tinha
+   chamador.
+3. **Política (`setPolicy`)**: só é exercitada pelos testes, já que o R1 prevê apenas a seleção por
+   CLI. No B1, `disableMlDsa()` também só é usado em teste. A situação é simétrica.
+4. **ECDSA**: o `verify(data, ...)` do Besu aplica keccak por padrão. O adaptador usa o pré-processador
+   identidade porque a mensagem já é um hash de 32 bytes.
+
+### 5.3 Verificações
+
+- Compilação e `installDist` OK.
+- `--pqc-signature-algorithm=Falcon-512` → `Algorithm Falcon-512 is not admissible (admissible: [ECDSA-secp256k1, ML-DSA-44])`.
+  Isso também mostra que o `ServiceLoader` encontra os providers na distribuição empacotada.
+- `--pqc-signature-algorithm=ML-DSA-44` → `Starting Besu`.
+- Testes em Linux, commit `604a6d3e84f073c6463bc855d6656186866bd99a`: crypto **129/129**; ethereum.mainnet **355/355**.
+
+---
+
+## 6. B2.2 — troca ML-DSA-44 → Falcon-512 via AAAC (2026-12-10)
+
+Tag `B2.2` = commit `f95ef34`, filho de `B2.1`.
+
+| Arquivo | Tipo | Alteração |
+|---|---|---|
+| `crypto/.../aaac/FalconProvider.java` | A | provider novo (897 bytes de chave; assinatura de 1 a 752 bytes) |
+| `META-INF/services/...PqcSignatureProvider` | M | +1 linha de registro |
+| `crypto/.../aaac/FalconProviderTest.java` | A (teste) | espelho do `MLDSAProviderTest` |
+| `ethereum/core/.../BlockHeaderValidatorPqcTest.java` | **M (teste existente modificado)** | parametrizado para rodar com `ML-DSA-44` **e** `Falcon-512` |
+
+**Nenhum arquivo de produção do núcleo foi tocado.** `BlockHeaderValidator`, `BesuCommand`,
+`PqcEvidenceCodec` e `PqcProviderRegistry` ficaram inalterados. Selecionar o Falcon é só configuração
+(`--pqc-signature-algorithm=Falcon-512`). Pela regra R7, o ML-DSA continua disponível (coexistência).
+
+**Decisão sobre o teste do validador:** no B1.2, o teste do ponto de validação passou a exercitar o
+Falcon, inclusive a assinatura de tamanho variável no codec. Para o B2.2 comprovar a mesma coisa, o teste
+equivalente foi parametrizado com os dois algoritmos. Por isso ele conta como "teste modificado" também no
+B2 (1 = 1). Não criar esse teste teria favorecido o B2 na métrica, à custa de cobertura.
+
+Verificações: `FOO` → `not admissible (admissible: [ECDSA-secp256k1, Falcon-512, ML-DSA-44])`;
+`Falcon-512` e `ML-DSA-44` → `Starting Besu`. Testes em Linux, commit
+`f95ef34828422d35c5d9467b605a958b6a51eba4`: crypto **133/133**; ethereum.mainnet **359/359** (os 4
+testes do validador passam a rodar 2 vezes cada).
+
+---
+
+## 7. Congelamento e coleta (2026-12-10)
+
+### 7.1 Limpeza do repositório antes da coleta
+
+A busca no upstream feita para comparar as árvores (seção 2.2) tinha trazido a tag `23.4.1` e deixado o
+arquivo `.git/shallow` (commit `4563ebb` "grafted"). Foram removidos (`git tag -d 23.4.1`,
+`rm .git/shallow`, `git reflog expire --expire=now --all`, `git gc --prune=now`). Depois disso:
+8 commits, `git fsck` sem erros. Nenhum commit do experimento foi alterado.
+
+### 7.2 Ferramenta de coleta
+
+`tools/coletar_evidencias.py` implementa os Passos 1–7 da `Orientacao_Coleta_Git_Diff_AAAC.pdf`, sempre
+entre tags, e acrescenta as métricas da missão. Definições adotadas:
+
+- **Arquivos do core reeditados**: arquivos Java de produção que já existiam no Besu 23.4.1 upstream e
+  foram modificados.
+- **Chamadas diretas à liboqs**: pontos de chamada da API `org.openquantumsafe.Signature` (construtor,
+  `generate_keypair`, `sign`, `verify`) em código de produção, no total e no núcleo (fora do
+  `crypto:algorithms`).
+- **Pontos dependentes do algoritmo**: arquivos Java de produção, exceto a própria classe do algoritmo,
+  que citam o algoritmo no código.
+  *Ajuste feito durante a coleta:* a primeira versão contava menções em comentários e marcava a interface
+  `PqcSignatureProvider` como dependente de ML-DSA só por causa do Javadoc (`e.g. "ML-DSA-44"`). A
+  definição passou a ignorar comentários; literais de texto continuam contando. A regra vale igual nos
+  dois cenários, e no B1 a contagem não mudou (3), porque as referências lá estão no código.
+- Primeira versão lenta (abria milhares de arquivos com `git show`): substituída por `git grep`, de
+  aproximadamente 5 min para aproximadamente 5 s.
+
+### 7.3 Testes de cada estado congelado
+
+Executados em sequência com `tools/run-tests.sh <tag> :crypto:algorithms:test :ethereum:core:test --tests 'org.hyperledger.besu.ethereum.mainnet.*'`,
+em Linux (toolchain Ubuntu 24.04, liboqs 0.15.0), cada um sobre um clone limpo da tag. Logs completos em
+`evidencia_git_diff_final/testes/`.
+
+| Estado | Commit testado | crypto:algorithms | ethereum:core (pacote mainnet) |
+|---|---|---|---|
+| B0 | `0877308e21e790c3265ed1599ea122abd98d8674` | 116/116 | 351/351 |
+| B1.1 | `27337746beb6f29e60e6787fc01f4c9e5600d751` | 120/120 | 355/355 |
+| B1.2 | `90cde5701f42d068c42e27eb454e80a68f8bb153` | 124/124 | 355/355 |
+| B2.1 | `604a6d3e84f073c6463bc855d6656186866bd99a` | 129/129 | 355/355 |
+| B2.2 | `f95ef34828422d35c5d9467b605a958b6a51eba4` | 133/133 | 359/359 |
+
+Nenhuma falha, nenhum erro e nenhum teste ignorado. Os testes preexistentes do Besu nos dois módulos
+alterados continuam passando em todos os estados, ou seja, nenhuma regressão foi introduzida.
+
+---
+
+## 8. Resultados (2026-12-10)
+
+Fonte: `evidencia_git_diff_final/07_resumo_final.md` e `08_metricas_missao.md`.
+
+### 8.1 Tabela do Passo 7 (somente `*.java`)
+
+| Comparação | Java afetados | Criados | Existentes modificados | Inserções | Remoções | Linhas modificadas | Core reeditados |
+|---|---|---|---|---|---|---|---|
+| B0 → B1.1 | 6 | 3 | 3 | 298 | 1 | 299 | 3 |
+| B1.1 → B1.2 | 6 | 2 | 4 | 155 | 34 | 189 | 3 |
+| B0 → B2.1 | 11 | 9 | 2 | 760 | 1 | 761 | 2 |
+| B2.1 → B2.2 | 3 | 2 | 1 | 149 | 18 | 167 | **0** |
+
+Recorte de produção (sem testes): B1.1→B1.2 = 4 arquivos / 115 linhas; B2.1→B2.2 = 1 arquivo / 71 linhas.
+Testes modificados na troca: 1 em cada cenário.
+
+### 8.2 Leitura dos resultados
+
+1. **Integração inicial: o AAAC custa mais.** São 11 arquivos Java e 761 linhas, contra 6 e 299 (−83% e
+   −155% pelas fórmulas do Guia). As abstrações (interface, registro/SPI, codec, adaptador ECDSA) têm custo
+   próprio. Isso contradiz a Tabela 3 do manuscrito, que mostrava redução já na integração inicial.
+2. **Evolução: o AAAC isola o núcleo.** Na troca para Falcon, o B1 reeditou os 3 arquivos de produção
+   preexistentes do Besu (`BesuCommand`, `SignatureAlgorithmFactory`, `BlockHeaderValidator`). O B2 não
+   reeditou nenhum (redução de 100%) e mudou 1 arquivo de produção (`FalconProvider`, novo) mais 1 linha
+   de registro SPI.
+3. **Liboqs no núcleo:** o B1 tem 2 pontos de chamada da liboqs no `BlockHeaderValidator` (núcleo); o B2,
+   zero. Pontos de produção dependentes do algoritmo fora da classe do algoritmo: B1 = 3 em cada estado;
+   B2 = 0.
+4. **A superfície textual não cai na proporção do manuscrito.** Considerando todos os `*.java`, a troca
+   custou 189 linhas no B1 e 167 no B2 (redução de 11,6%). Só na produção, 115 contra 71 (38,3%). Os
+   97,3% do manuscrito vinham da troca de uma string num stub vazio.
+
+**Conclusão para o artigo:** a hipótese central (a evolução fica confinada à fronteira, sem reabrir o
+núcleo) se sustenta com implementação real e simétrica. A afirmação de redução grande de linhas e de
+arquivos na integração inicial não se sustenta.
+
+---
+
+## 9. Limitações (para declarar ao revisor)
+
+1. A evidência PQC **não participa do consenso** e nenhum validador a produz em operação. O nó funciona
+   normalmente com o recurso desligado, que é o padrão. Isso segue a missão ("não precisa participar do
+   consenso").
+2. A criptografia é real (liboqs 0.15.0 via JNI), mas exercitada **apenas nos testes unitários**, em
+   Linux. A imagem Docker de execução não inclui a liboqs nativa.
+3. A **mensagem assinada** (R3) é um hash de 32 bytes de campos do cabeçalho, sem o `extraData`. A
+   evidência vai no sufixo do `extraData` (R4), formato próprio do experimento e incompatível com o
+   `extraData` do IBFT2 se fosse ligado em rede.
+4. O B1 segue a orientação da missão de acoplar diretamente (liboqs importada no núcleo, `if`s
+   específicos). Outro desenvolvedor poderia integrar diretamente de outra forma: a comparação mede **um**
+   desenho acoplado plausível contra **um** desenho AAAC.
+5. As métricas são de superfície textual (`git diff`), não de esforço ou de risco.
+6. **Desempenho não foi medido** neste experimento (fora da missão). As Tabelas 1 e 2 do manuscrito vêm de
+   outro trabalho.

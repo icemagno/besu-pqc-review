@@ -14,6 +14,10 @@
  */
 package org.hyperledger.besu.ethereum.mainnet;
 
+import org.hyperledger.besu.crypto.Hash;
+import org.hyperledger.besu.crypto.aaac.PqcEvidenceCodec;
+import org.hyperledger.besu.crypto.aaac.PqcProviderRegistry;
+import org.hyperledger.besu.crypto.aaac.PqcSignatureProvider;
 import org.hyperledger.besu.ethereum.ProtocolContext;
 import org.hyperledger.besu.ethereum.core.BlockHeader;
 
@@ -23,6 +27,8 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
+import org.apache.tuweni.bytes.Bytes;
+import org.apache.tuweni.bytes.Bytes32;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -92,7 +98,36 @@ public class BlockHeaderValidator {
               boolean worked = rule.validate(header, parent, protocolContext);
               if (!worked) LOG.debug("{} rule failed", rule.innerRuleClass().getCanonicalName());
               return worked;
-            });
+            })
+        && PqcProviderRegistry.active().map(p -> validatePqcEvidence(p, header)).orElse(true);
+  }
+
+  /**
+   * Message covered by the post-quantum block evidence.
+   *
+   * @param header the block header
+   * @return keccak256(parentHash || stateRoot || transactionsRoot || receiptsRoot || number)
+   */
+  public static Bytes32 pqcEvidenceMessage(final BlockHeader header) {
+    return Hash.keccak256(
+        Bytes.concatenate(
+            header.getParentHash(),
+            header.getStateRoot(),
+            header.getTransactionsRoot(),
+            header.getReceiptsRoot(),
+            Bytes.ofUnsignedLong(header.getNumber())));
+  }
+
+  private static boolean validatePqcEvidence(
+      final PqcSignatureProvider provider, final BlockHeader header) {
+    final boolean valid =
+        PqcEvidenceCodec.decode(header.getExtraData(), provider)
+            .map(e -> provider.verify(pqcEvidenceMessage(header), e.signature(), e.publicKey()))
+            .orElse(false);
+    if (!valid) {
+      LOG.debug("Invalid {} evidence in block {}", provider.algorithm(), header.getNumber());
+    }
+    return valid;
   }
 
   private Optional<BlockHeader> getParent(final BlockHeader header, final ProtocolContext context) {

@@ -99,6 +99,7 @@ import org.hyperledger.besu.crypto.Blake2bfMessageDigest;
 import org.hyperledger.besu.crypto.KeyPair;
 import org.hyperledger.besu.crypto.KeyPairUtil;
 import org.hyperledger.besu.crypto.SignatureAlgorithmFactory;
+import org.hyperledger.besu.crypto.aaac.PqcProviderRegistry;
 import org.hyperledger.besu.crypto.SignatureAlgorithmType;
 import org.hyperledger.besu.cryptoservices.KeyPairSecurityModule;
 import org.hyperledger.besu.cryptoservices.NodeKey;
@@ -1236,6 +1237,14 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
       description = "Identity for the key-value storage to be used.",
       arity = "1")
   private String keyValueStorageName = DEFAULT_KEY_VALUE_STORAGE_NAME;
+
+  @SuppressWarnings({"FieldCanBeFinal", "FieldMayBeFinal"}) // PicoCLI requires non-final Strings.
+  @Option(
+      names = {"--pqc-signature-algorithm"},
+      paramLabel = "<STRING>",
+      description = "Post-quantum block evidence algorithm (any admissible provider; empty = disabled)",
+      arity = "1")
+  private String pqcSignatureAlgorithm = "";
 
   @SuppressWarnings({"FieldCanBeFinal", "FieldMayBeFinal"})
   @Option(
@@ -3414,6 +3423,13 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
   }
 
   private void instantiateSignatureAlgorithmFactory() {
+    if (!pqcSignatureAlgorithm.isEmpty()) {
+      try {
+        PqcProviderRegistry.activate(pqcSignatureAlgorithm);
+      } catch (final IllegalArgumentException e) {
+        throw new ParameterException(this.commandLine, e.getMessage(), e);
+      }
+    }
     if (SignatureAlgorithmFactory.isInstanceSet()) {
       return;
     }

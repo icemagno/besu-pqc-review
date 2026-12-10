@@ -31,6 +31,7 @@ jar {
 dependencies {
   api 'org.bouncycastle:bcprov-jdk15on'
   api 'org.slf4j:slf4j-api'
+  api files("${rootDir}/tools/liboqs/liboqs-java-0.3.0.jar")
 
   implementation 'net.java.dev.jna:jna'
   implementation 'org.apache.tuweni:tuweni-bytes'

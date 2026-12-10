@@ -225,5 +225,5 @@ com ML-DSA-44; B1.2 e B2.2 com Falcon-512; B2.2 também com ML-DSA-44 e ECDSA-se
 suportados são recusados na partida: B1.1 com Falcon-512, B1.2 com ML-DSA-44, B2.1 com Falcon-512
 ("not admissible"), B2.2 com SLH-DSA, e o B0 não conhece a opção. Ver a limitação 2.
 
-Instruções em `EXPERIMENTO.md`.
+Instruções no `README.md`.
 O registro completo de execução está em `docs/DIARIO_DE_EXECUCAO.md`.

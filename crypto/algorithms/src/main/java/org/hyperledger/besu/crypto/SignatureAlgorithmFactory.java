@@ -24,6 +24,7 @@ public class SignatureAlgorithmFactory {
   private static final Logger LOG = LoggerFactory.getLogger(SignatureAlgorithmFactory.class);
 
   private static SignatureAlgorithm instance = null;
+  private static boolean mlDsaEnabled = false;
 
   private SignatureAlgorithmFactory() {}
 
@@ -81,5 +82,24 @@ public class SignatureAlgorithmFactory {
   @VisibleForTesting
   public static void resetInstance() {
     instance = null;
+  }
+
+  /** Enables the ML-DSA-44 post-quantum block evidence. */
+  public static void enableMlDsa() {
+    mlDsaEnabled = true;
+  }
+
+  /** Disables the ML-DSA-44 post-quantum block evidence. */
+  public static void disableMlDsa() {
+    mlDsaEnabled = false;
+  }
+
+  /**
+   * Whether the ML-DSA-44 post-quantum block evidence is enabled.
+   *
+   * @return true if ML-DSA-44 is enabled
+   */
+  public static boolean isMlDsaEnabled() {
+    return mlDsaEnabled;
   }
 }

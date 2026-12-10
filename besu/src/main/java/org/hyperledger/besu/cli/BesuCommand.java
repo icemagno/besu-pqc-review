@@ -1237,6 +1237,14 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
       arity = "1")
   private String keyValueStorageName = DEFAULT_KEY_VALUE_STORAGE_NAME;
 
+  @SuppressWarnings({"FieldCanBeFinal", "FieldMayBeFinal"}) // PicoCLI requires non-final Strings.
+  @Option(
+      names = {"--pqc-signature-algorithm"},
+      paramLabel = "<STRING>",
+      description = "Post-quantum block evidence algorithm (supported: ML-DSA-44; empty = disabled)",
+      arity = "1")
+  private String pqcSignatureAlgorithm = "";
+
   @SuppressWarnings({"FieldCanBeFinal", "FieldMayBeFinal"})
   @Option(
       names = {"--security-module"},
@@ -3414,6 +3422,13 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
   }
 
   private void instantiateSignatureAlgorithmFactory() {
+    if ("ML-DSA-44".equals(pqcSignatureAlgorithm)) {
+      SignatureAlgorithmFactory.enableMlDsa();
+    } else if (!pqcSignatureAlgorithm.isEmpty()) {
+      throw new ParameterException(
+          this.commandLine,
+          "Unsupported --pqc-signature-algorithm: " + pqcSignatureAlgorithm + " (supported: ML-DSA-44)");
+    }
     if (SignatureAlgorithmFactory.isInstanceSet()) {
       return;
     }

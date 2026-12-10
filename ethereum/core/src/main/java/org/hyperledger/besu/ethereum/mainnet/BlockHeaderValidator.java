@@ -14,6 +14,9 @@
  */
 package org.hyperledger.besu.ethereum.mainnet;
 
+import org.hyperledger.besu.crypto.Hash;
+import org.hyperledger.besu.crypto.MLDSASigner;
+import org.hyperledger.besu.crypto.SignatureAlgorithmFactory;
 import org.hyperledger.besu.ethereum.ProtocolContext;
 import org.hyperledger.besu.ethereum.core.BlockHeader;
 
@@ -23,6 +26,9 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
+import org.apache.tuweni.bytes.Bytes;
+import org.apache.tuweni.bytes.Bytes32;
+import org.openquantumsafe.Signature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -92,7 +98,52 @@ public class BlockHeaderValidator {
               boolean worked = rule.validate(header, parent, protocolContext);
               if (!worked) LOG.debug("{} rule failed", rule.innerRuleClass().getCanonicalName());
               return worked;
-            });
+            })
+        && (!SignatureAlgorithmFactory.isMlDsaEnabled() || validateMlDsaEvidence(header));
+  }
+
+  /**
+   * Message covered by the post-quantum block evidence.
+   *
+   * @param header the block header
+   * @return keccak256(parentHash || stateRoot || transactionsRoot || receiptsRoot || number)
+   */
+  public static Bytes32 pqcEvidenceMessage(final BlockHeader header) {
+    return Hash.keccak256(
+        Bytes.concatenate(
+            header.getParentHash(),
+            header.getStateRoot(),
+            header.getTransactionsRoot(),
+            header.getReceiptsRoot(),
+            Bytes.ofUnsignedLong(header.getNumber())));
+  }
+
+  private static boolean validateMlDsaEvidence(final BlockHeader header) {
+    // extraData suffix: signature || publicKey || signatureLength (2 bytes)
+    final Bytes extraData = header.getExtraData();
+    final int evidenceLength = MLDSASigner.SIGNATURE_LENGTH + MLDSASigner.PUBLIC_KEY_LENGTH + 2;
+    if (extraData.size() < evidenceLength) {
+      LOG.debug("Missing ML-DSA-44 evidence in block {}", header.getNumber());
+      return false;
+    }
+    final int signatureLength = extraData.slice(extraData.size() - 2, 2).toInt();
+    if (signatureLength != MLDSASigner.SIGNATURE_LENGTH) {
+      LOG.debug("Invalid ML-DSA-44 signature length in block {}", header.getNumber());
+      return false;
+    }
+    final int publicKeyOffset = extraData.size() - 2 - MLDSASigner.PUBLIC_KEY_LENGTH;
+    final Bytes publicKey = extraData.slice(publicKeyOffset, MLDSASigner.PUBLIC_KEY_LENGTH);
+    final Bytes signature = extraData.slice(publicKeyOffset - signatureLength, signatureLength);
+    final Signature verifier = new Signature(MLDSASigner.ALGORITHM);
+    final boolean valid =
+        verifier.verify(
+            pqcEvidenceMessage(header).toArrayUnsafe(),
+            signature.toArrayUnsafe(),
+            publicKey.toArrayUnsafe());
+    if (!valid) {
+      LOG.debug("Invalid ML-DSA-44 evidence in block {}", header.getNumber());
+    }
+    return valid;
   }
 
   private Optional<BlockHeader> getParent(final BlockHeader header, final ProtocolContext context) {

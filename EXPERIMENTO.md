@@ -4,6 +4,9 @@ Este repositório contém o experimento que compara a integração **direta** (B
 **orientada pelo AAAC** (B2) de assinaturas pós-quânticas no Hyperledger Besu 23.4.1: introdução de
 ML-DSA-44 e troca para Falcon-512.
 
+GitHub: https://github.com/icemagno/besu-pqc-review (branches `main`, `b1-integracao-direta`,
+`b2-integracao-aaac`; tags `upstream-23.4.1`, `B0`, `B1.1`, `B1.2`, `B2.1`, `B2.2`).
+
 - **Criptografia real**: liboqs 0.15.0 + liboqs-java 0.3.0 (JNI), exercitada por testes unitários em Linux.
 - **Validação arquitetural, não funcional**: a evidência PQC não participa do consenso (ver limitações).
 - **Estados versionados como commits.** Toda métrica é reproduzível com `git diff <A>..<B>`.

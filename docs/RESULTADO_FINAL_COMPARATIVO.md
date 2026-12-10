@@ -31,7 +31,7 @@ que, na troca, só alterava uma string. Os detalhes estão nas seções 4 e 5.
 
 | | Dados antigos | Dados novos |
 |---|---|---|
-| Repositório | `icemagno/besu-pqc`, commit `2d78a62` (pastas `b0-baseline`, `b1-direct-integration`, `b02-aaac-integration`) | `besu-pqc-v2`, tags `B0`, `B1.1`, `B1.2`, `B2.1`, `B2.2` |
+| Repositório | `icemagno/besu-pqc`, commit `2d78a62` (pastas `b0-baseline`, `b1-direct-integration`, `b02-aaac-integration`) | `icemagno/besu-pqc-review` (pasta local `besu-pqc-v2`), tags `B0`, `B1.1`, `B1.2`, `B2.1`, `B2.2` |
 | Números | `RESULTADOS_FINAIS_MISSAO.md`; Tabela 3 do manuscrito; `evidencia_git_diff_final/` antiga | `evidencia_git_diff_final/07_resumo_final.md` e `08_metricas_missao.md` (geradas por `tools/coletar_evidencias.py`) |
 | Forma de comparação | diretórios irmãos (B0→B2.1 = 3.607 arquivos Java no diff) | commits (`git diff <tag>..<tag>`), como pede a Orientação de Coleta |
 

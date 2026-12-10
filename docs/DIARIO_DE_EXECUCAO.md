@@ -7,7 +7,8 @@ substitui, para este experimento, a `memoria_do_projeto.md` do repositório orig
 - **Máquina:** Windows 11 Pro; JDK Temurin 17.0.19; Docker Desktop 29.6.2 (WSL2, motor Linux x86_64, 12 CPUs).
 - **Repositório original (preservado, sem alteração):** `c:\Magno\Projetos\besu-pqc`, GitHub
   `icemagno/besu-pqc`, último commit `2d78a62`.
-- **Repositório deste experimento:** `c:\Magno\Projetos\besu-pqc-v2`.
+- **Repositório deste experimento:** `c:\Magno\Projetos\besu-pqc-v2` (local), publicado como GitHub
+  `icemagno/besu-pqc-review` (https://github.com/icemagno/besu-pqc-review).
 
 ---
 

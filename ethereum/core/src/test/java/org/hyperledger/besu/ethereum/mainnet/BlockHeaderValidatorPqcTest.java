@@ -27,25 +27,21 @@ import org.hyperledger.besu.ethereum.core.BlockHeaderTestFixture;
 
 import org.apache.tuweni.bytes.Bytes;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class BlockHeaderValidatorPqcTest {
 
   private final ProtocolContext protocolContext = mock(ProtocolContext.class);
   private final BlockHeaderValidator validator = new BlockHeaderValidator.Builder().build();
 
-  @BeforeEach
-  public void enablePqc() {
-    PqcProviderRegistry.activate("ML-DSA-44");
-  }
-
   @AfterEach
   public void disablePqc() {
     PqcProviderRegistry.deactivate();
   }
 
-  private static PqcSignatureProvider.Signer newSigner() {
+  private static PqcSignatureProvider.Signer activate(final String algorithm) {
+    PqcProviderRegistry.activate(algorithm);
     return PqcProviderRegistry.active().orElseThrow().newSigner();
   }
 
@@ -66,29 +62,35 @@ public class BlockHeaderValidatorPqcTest {
     return validator.validateHeader(header, header, protocolContext, HeaderValidationMode.FULL);
   }
 
-  @Test
-  public void headerWithValidEvidenceIsAccepted() {
-    final PqcSignatureProvider.Signer signer = newSigner();
+  @ParameterizedTest
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  public void headerWithValidEvidenceIsAccepted(final String algorithm) {
+    final PqcSignatureProvider.Signer signer = activate(algorithm);
     final Bytes signature =
         signer.sign(BlockHeaderValidator.pqcEvidenceMessage(fixture().buildHeader()));
     assertThat(validate(headerWithEvidence(signer, signature))).isTrue();
   }
 
-  @Test
-  public void evidenceForAnotherBlockIsRejected() {
-    final PqcSignatureProvider.Signer signer = newSigner();
+  @ParameterizedTest
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  public void evidenceForAnotherBlockIsRejected(final String algorithm) {
+    final PqcSignatureProvider.Signer signer = activate(algorithm);
     final Bytes signature =
         signer.sign(BlockHeaderValidator.pqcEvidenceMessage(fixture().number(43).buildHeader()));
     assertThat(validate(headerWithEvidence(signer, signature))).isFalse();
   }
 
-  @Test
-  public void headerWithoutEvidenceIsRejected() {
+  @ParameterizedTest
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  public void headerWithoutEvidenceIsRejected(final String algorithm) {
+    activate(algorithm);
     assertThat(validate(fixture().buildHeader())).isFalse();
   }
 
-  @Test
-  public void headerWithoutEvidenceIsAcceptedWhenPqcDisabled() {
+  @ParameterizedTest
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  public void headerWithoutEvidenceIsAcceptedWhenPqcDisabled(final String algorithm) {
+    activate(algorithm);
     PqcProviderRegistry.deactivate();
     assertThat(validate(fixture().buildHeader())).isTrue();
   }

@@ -2,9 +2,8 @@
 .gradle
 .idea
 .vertx
-build
 kubernetes
-Dockerfile
+!build/install/besu
 
 #Exclude doc related resources
 docs

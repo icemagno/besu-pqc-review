@@ -1241,7 +1241,7 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
   @Option(
       names = {"--pqc-signature-algorithm"},
       paramLabel = "<STRING>",
-      description = "Post-quantum block evidence algorithm (supported: ML-DSA-44; empty = disabled)",
+      description = "Post-quantum block evidence algorithm (supported: Falcon-512; empty = disabled)",
       arity = "1")
   private String pqcSignatureAlgorithm = "";
 
@@ -3422,12 +3422,12 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
   }
 
   private void instantiateSignatureAlgorithmFactory() {
-    if ("ML-DSA-44".equals(pqcSignatureAlgorithm)) {
-      SignatureAlgorithmFactory.enableMlDsa();
+    if ("Falcon-512".equals(pqcSignatureAlgorithm)) {
+      SignatureAlgorithmFactory.enableFalcon();
     } else if (!pqcSignatureAlgorithm.isEmpty()) {
       throw new ParameterException(
           this.commandLine,
-          "Unsupported --pqc-signature-algorithm: " + pqcSignatureAlgorithm + " (supported: ML-DSA-44)");
+          "Unsupported --pqc-signature-algorithm: " + pqcSignatureAlgorithm + " (supported: Falcon-512)");
     }
     if (SignatureAlgorithmFactory.isInstanceSet()) {
       return;

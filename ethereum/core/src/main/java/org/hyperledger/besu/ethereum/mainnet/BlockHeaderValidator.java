@@ -15,7 +15,7 @@
 package org.hyperledger.besu.ethereum.mainnet;
 
 import org.hyperledger.besu.crypto.Hash;
-import org.hyperledger.besu.crypto.MLDSASigner;
+import org.hyperledger.besu.crypto.FalconSigner;
 import org.hyperledger.besu.crypto.SignatureAlgorithmFactory;
 import org.hyperledger.besu.ethereum.ProtocolContext;
 import org.hyperledger.besu.ethereum.core.BlockHeader;
@@ -99,7 +99,7 @@ public class BlockHeaderValidator {
               if (!worked) LOG.debug("{} rule failed", rule.innerRuleClass().getCanonicalName());
               return worked;
             })
-        && (!SignatureAlgorithmFactory.isMlDsaEnabled() || validateMlDsaEvidence(header));
+        && (!SignatureAlgorithmFactory.isFalconEnabled() || validateFalconEvidence(header));
   }
 
   /**
@@ -118,30 +118,31 @@ public class BlockHeaderValidator {
             Bytes.ofUnsignedLong(header.getNumber())));
   }
 
-  private static boolean validateMlDsaEvidence(final BlockHeader header) {
+  private static boolean validateFalconEvidence(final BlockHeader header) {
     // extraData suffix: signature || publicKey || signatureLength (2 bytes)
     final Bytes extraData = header.getExtraData();
-    final int evidenceLength = MLDSASigner.SIGNATURE_LENGTH + MLDSASigner.PUBLIC_KEY_LENGTH + 2;
-    if (extraData.size() < evidenceLength) {
-      LOG.debug("Missing ML-DSA-44 evidence in block {}", header.getNumber());
+    if (extraData.size() < FalconSigner.PUBLIC_KEY_LENGTH + 2) {
+      LOG.debug("Missing Falcon-512 evidence in block {}", header.getNumber());
       return false;
     }
     final int signatureLength = extraData.slice(extraData.size() - 2, 2).toInt();
-    if (signatureLength != MLDSASigner.SIGNATURE_LENGTH) {
-      LOG.debug("Invalid ML-DSA-44 signature length in block {}", header.getNumber());
+    if (signatureLength == 0
+        || signatureLength > FalconSigner.MAX_SIGNATURE_LENGTH
+        || extraData.size() < signatureLength + FalconSigner.PUBLIC_KEY_LENGTH + 2) {
+      LOG.debug("Invalid Falcon-512 signature length in block {}", header.getNumber());
       return false;
     }
-    final int publicKeyOffset = extraData.size() - 2 - MLDSASigner.PUBLIC_KEY_LENGTH;
-    final Bytes publicKey = extraData.slice(publicKeyOffset, MLDSASigner.PUBLIC_KEY_LENGTH);
+    final int publicKeyOffset = extraData.size() - 2 - FalconSigner.PUBLIC_KEY_LENGTH;
+    final Bytes publicKey = extraData.slice(publicKeyOffset, FalconSigner.PUBLIC_KEY_LENGTH);
     final Bytes signature = extraData.slice(publicKeyOffset - signatureLength, signatureLength);
-    final Signature verifier = new Signature(MLDSASigner.ALGORITHM);
+    final Signature verifier = new Signature(FalconSigner.ALGORITHM);
     final boolean valid =
         verifier.verify(
             pqcEvidenceMessage(header).toArrayUnsafe(),
             signature.toArrayUnsafe(),
             publicKey.toArrayUnsafe());
     if (!valid) {
-      LOG.debug("Invalid ML-DSA-44 evidence in block {}", header.getNumber());
+      LOG.debug("Invalid Falcon-512 evidence in block {}", header.getNumber());
     }
     return valid;
   }

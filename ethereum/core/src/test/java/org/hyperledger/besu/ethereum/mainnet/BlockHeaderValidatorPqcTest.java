@@ -17,7 +17,7 @@ package org.hyperledger.besu.ethereum.mainnet;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
-import org.hyperledger.besu.crypto.MLDSASigner;
+import org.hyperledger.besu.crypto.FalconSigner;
 import org.hyperledger.besu.crypto.SignatureAlgorithmFactory;
 import org.hyperledger.besu.datatypes.Hash;
 import org.hyperledger.besu.ethereum.ProtocolContext;
@@ -36,12 +36,12 @@ public class BlockHeaderValidatorPqcTest {
 
   @BeforeEach
   public void enablePqc() {
-    SignatureAlgorithmFactory.enableMlDsa();
+    SignatureAlgorithmFactory.enableFalcon();
   }
 
   @AfterEach
   public void disablePqc() {
-    SignatureAlgorithmFactory.disableMlDsa();
+    SignatureAlgorithmFactory.disableFalcon();
   }
 
   private static BlockHeaderTestFixture fixture() {
@@ -51,7 +51,7 @@ public class BlockHeaderValidatorPqcTest {
         .extraData(Bytes.of(0xbe, 0x50));
   }
 
-  private static BlockHeader headerWithEvidence(final MLDSASigner signer, final Bytes signature) {
+  private static BlockHeader headerWithEvidence(final FalconSigner signer, final Bytes signature) {
     final Bytes evidence =
         Bytes.concatenate(
             signature, signer.getPublicKey(), Bytes.ofUnsignedShort(signature.size()));
@@ -64,7 +64,7 @@ public class BlockHeaderValidatorPqcTest {
 
   @Test
   public void headerWithValidEvidenceIsAccepted() {
-    final MLDSASigner signer = new MLDSASigner();
+    final FalconSigner signer = new FalconSigner();
     final Bytes signature =
         signer.sign(BlockHeaderValidator.pqcEvidenceMessage(fixture().buildHeader()));
     assertThat(validate(headerWithEvidence(signer, signature))).isTrue();
@@ -72,7 +72,7 @@ public class BlockHeaderValidatorPqcTest {
 
   @Test
   public void evidenceForAnotherBlockIsRejected() {
-    final MLDSASigner signer = new MLDSASigner();
+    final FalconSigner signer = new FalconSigner();
     final Bytes signature =
         signer.sign(BlockHeaderValidator.pqcEvidenceMessage(fixture().number(43).buildHeader()));
     assertThat(validate(headerWithEvidence(signer, signature))).isFalse();
@@ -85,7 +85,7 @@ public class BlockHeaderValidatorPqcTest {
 
   @Test
   public void headerWithoutEvidenceIsAcceptedWhenPqcDisabled() {
-    SignatureAlgorithmFactory.disableMlDsa();
+    SignatureAlgorithmFactory.disableFalcon();
     assertThat(validate(fixture().buildHeader())).isTrue();
   }
 }

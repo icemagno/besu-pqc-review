@@ -22,6 +22,7 @@ ML-DSA-44 e troca para Falcon-512.
 | Documento | Conteúdo |
 |---|---|
 | [`docs/ESPECIFICACAO_EXPERIMENTO.md`](docs/ESPECIFICACAO_EXPERIMENTO.md) | requisitos comuns R1–R7, escritos antes de qualquer código (commit `B0`) |
+| [`docs/RESULTADO_FINAL_COMPARATIVO.md`](docs/RESULTADO_FINAL_COMPARATIVO.md) | resultado final: dados antigos × novos e o que se sustenta no manuscrito |
 | [`docs/DIARIO_DE_EXECUCAO.md`](docs/DIARIO_DE_EXECUCAO.md) | registro cronológico completo: comandos, problemas, decisões, resultados, limitações |
 | [`evidencia_git_diff_final/`](evidencia_git_diff_final/00_LEIAME.md) | saídas `git diff` (Passos 1–7 da Orientação de Coleta), métricas da missão e logs de teste |
 

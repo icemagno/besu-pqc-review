@@ -8,7 +8,7 @@ ARG LIBOQS_JAVA_VERSION=0.3.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build git ca-certificates libssl-dev \
-      openjdk-17-jdk-headless maven \
+      openjdk-17-jdk-headless maven python3 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src

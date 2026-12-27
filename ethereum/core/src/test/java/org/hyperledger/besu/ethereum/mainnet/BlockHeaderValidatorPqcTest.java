@@ -63,7 +63,7 @@ public class BlockHeaderValidatorPqcTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512", "SLH_DSA_PURE_SHA2_128F"})
   public void headerWithValidEvidenceIsAccepted(final String algorithm) {
     final PqcSignatureProvider.Signer signer = activate(algorithm);
     final Bytes signature =
@@ -72,7 +72,7 @@ public class BlockHeaderValidatorPqcTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512", "SLH_DSA_PURE_SHA2_128F"})
   public void evidenceForAnotherBlockIsRejected(final String algorithm) {
     final PqcSignatureProvider.Signer signer = activate(algorithm);
     final Bytes signature =
@@ -81,14 +81,14 @@ public class BlockHeaderValidatorPqcTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512", "SLH_DSA_PURE_SHA2_128F"})
   public void headerWithoutEvidenceIsRejected(final String algorithm) {
     activate(algorithm);
     assertThat(validate(fixture().buildHeader())).isFalse();
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"ML-DSA-44", "Falcon-512"})
+  @ValueSource(strings = {"ML-DSA-44", "Falcon-512", "SLH_DSA_PURE_SHA2_128F"})
   public void headerWithoutEvidenceIsAcceptedWhenPqcDisabled(final String algorithm) {
     activate(algorithm);
     PqcProviderRegistry.deactivate();

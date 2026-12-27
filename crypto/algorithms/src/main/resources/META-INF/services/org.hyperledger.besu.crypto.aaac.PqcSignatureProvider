@@ -1,3 +1,4 @@
 org.hyperledger.besu.crypto.aaac.ECDSAProvider
 org.hyperledger.besu.crypto.aaac.MLDSAProvider
 org.hyperledger.besu.crypto.aaac.FalconProvider
+org.hyperledger.besu.crypto.aaac.SlhDsaProvider

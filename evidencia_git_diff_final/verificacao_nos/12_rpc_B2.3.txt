@@ -1,0 +1,20 @@
+web3_clientVersion {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "besu/v23.4.1/linux-x86_64/openjdk-java-17"
+}
+eth_chainId {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x21d2"
+}
+net_version {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "8658"
+}
+eth_blockNumber {
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x0"
+}

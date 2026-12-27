@@ -7,7 +7,7 @@ no Hyperledger Besu 23.4.1:
 - **B2, integração orientada pelo AAAC** (Arcabouço Arquitetural para Agilidade Criptográfica): o núcleo
   conhece apenas interfaces.
 
-Em cada cenário são medidos dois momentos: a **introdução de ML-DSA-44** e a **troca para Falcon-512**.
+Em cada cenário foram avaliadas a introdução de ML-DSA-44, a troca para Falcon-512 e a [segunda troca para SLH-DSA-SHA2-128f](docs/SLH_DSA.md). Na segunda troca, B1 reeditou três arquivos originais do Besu e B2, nenhum. Os registros da campanha inicial até Falcon foram preservados. A segunda etapa usou JUnit diretamente no sandbox.
 
 > **Este experimento mede arquitetura, não funcionalidade.** A pergunta é *quanto do código do Besu
 > precisa ser alterado, e onde*, para introduzir e depois trocar um algoritmo de assinatura, em cada
@@ -84,7 +84,7 @@ exatamente os mesmos requisitos:
 
 | | B1: integração direta | B2: integração via AAAC |
 |---|---|---|
-| Classe do algoritmo | `MLDSASigner` / `FalconSigner`, concretas | `MLDSAProvider` / `FalconProvider`, que implementam `PqcSignatureProvider` |
+| Classe do algoritmo | `MLDSASigner` / `FalconSigner` / `SlhDsaSigner`, concretas | `MLDSAProvider` / `FalconProvider` / `SlhDsaProvider`, que implementam `PqcSignatureProvider` |
 | liboqs | importada e chamada também no núcleo (`BlockHeaderValidator`) | importada somente dentro dos providers |
 | Seleção do algoritmo | `if` específico na CLI e flag específica na `SignatureAlgorithmFactory` | `PqcProviderRegistry`: `ServiceLoader` e política `capacidades ∩ política` |
 | Tamanhos da evidência | constantes do algoritmo usadas no núcleo | declarados pelo provider e tratados pelo `PqcEvidenceCodec` |
@@ -110,10 +110,12 @@ arquitetura.
 | `B1.2` | `b1-integracao-direta` | `90cde57` | B1.1 + troca para Falcon-512 |
 | `B2.1` | `b2-integracao-aaac` | `604a6d3` | B0 + ML-DSA-44 via AAAC (ramo independente do B1) |
 | `B2.2` | `b2-integracao-aaac` | `f95ef34` | B2.1 + troca para Falcon-512 |
+| `B1.3` | `slh-b1.3` | `20b407d` | Troca direta para SLH-DSA |
+| `B2.3` | `slh-b2.3` | `77086c7` | SLH-DSA via AAAC |
 
 Os hashes completos estão em
 [`evidencia_git_diff_final/00_tabela_hashes.md`](evidencia_git_diff_final/00_tabela_hashes.md).
-Depois de congelados os cinco estados, o código não foi mais alterado: só se mediu. Ferramentas,
+Depois de congelados os sete estados, o código não foi mais alterado: só se mediu. Ferramentas,
 documentos e evidências foram acrescentados depois, apenas no branch `main`, e não entram em nenhuma
 comparação.
 
@@ -136,7 +138,7 @@ Como o experimento não mede tempo, o hardware não influencia os resultados.
 4. Implementar `B2.1` a partir do `B0`, em ramo independente do B1, e, em seguida, `B2.2` a partir do
    `B2.1`.
 5. Em cada estado: compilar, rodar os testes e criar a tag.
-6. Congelar os cinco estados e coletar as métricas entre commits (`git diff <A>..<B>`), seguindo os
+6. Na campanha inicial, congelar os cinco estados e coletar as métricas entre commits (`git diff <A>..<B>`), seguindo os
    Passos 1 a 7 da Orientação de Coleta.
 
 Comparações:
@@ -145,6 +147,7 @@ Comparações:
 |---|---|
 | `B0 → B1.1` × `B0 → B2.1` | custo da integração inicial (ML-DSA-44) |
 | `B1.1 → B1.2` × `B2.1 → B2.2` | custo da evolução (troca para Falcon-512), **o teste central de agilidade** |
+| `B1.2 → B1.3` × `B2.2 → B2.3` | [segunda troca, para SLH-DSA-SHA2-128f](docs/SLH_DSA.md) |
 
 O registro cronológico completo (comandos, problemas, decisões) está em
 [`docs/DIARIO_DE_EXECUCAO.md`](docs/DIARIO_DE_EXECUCAO.md).
@@ -214,10 +217,15 @@ uma única vez no núcleo, com 2 chamadas no `BlockHeaderValidator`.
   preexistentes do Besu reeditados contra 3, e nenhuma chamada à liboqs fora do módulo criptográfico.
 - **Não se sustenta:** que o AAAC reduza linhas ou arquivos na integração inicial.
 - **Não medido:** quando o custo fixo do framework se paga. Com uma única troca, o acumulado de código
-  efetivo de produção (integração + troca) é 145 no B1 e 248 no B2 (203 sem o adaptador ECDSA). Não há
-  segunda troca implementada.
+  efetivo de produção (integração + troca) é 145 no B1 e 248 no B2 (203 sem o adaptador ECDSA). Com a segunda troca, os totais sobem para 211 e 288, respectivamente, incluindo o adaptador ECDSA.
+
+### 6.4 Segunda substituição
+
+Na passagem de Falcon-512 para SLH-DSA-SHA2-128f foram alterados 4 e 1 arquivos Java de produção em B1 e B2. Contando também o registro SPI, foram 4 e 2 arquivos. As alterações totalizaram 115 e 72 linhas de produção, respectivamente. Veja a [análise e os resultados JUnit](docs/SLH_DSA.md).
 
 ## 7. Verificações de funcionamento
+
+[Segunda troca e limites dos testes](docs/SLH_DSA.md). Os testes Docker abaixo pertencem à campanha anterior.
 
 Estas verificações confirmam que o código medido compila, executa e não quebra o Besu. Elas não são
 métricas do experimento.
@@ -293,8 +301,8 @@ docker run --rm -v "$PWD:/repo:ro" -v besu-pqc-gradle:/root/.gradle \
   --continue :crypto:algorithms:test :ethereum:core:test :besu:test
 
 # 3. métricas (a partir do branch main)
-python tools/coletar_evidencias.py      # Passos 1–7 da Orientação de Coleta
-python tools/contar_codigo_efetivo.py   # linhas brutas e de código efetivo
+python tools/coletar_com_slh.py reproducao      # Passos 1–7 da Orientação de Coleta
+python tools/contar_com_slh.py   # linhas brutas e de código efetivo
 
 # 4. diff de qualquer comparação, diretamente
 git diff --stat B1.1 B1.2

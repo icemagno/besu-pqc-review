@@ -559,3 +559,7 @@ Correções de leitura feitas nesta etapa, antes de qualquer envio:
 - Um valor de código efetivo da troca dito durante a análise (62 × 40) não se reproduz. O valor da
   ferramenta é **66 × 40**.
 - O comparativo dizia "testes do Besu sem regressão". Isso foi corrigido com os resultados de 10.1.
+
+## 27/12/2026 — extensão para SLH-DSA-SHA2-128f
+
+Foram gerados dois commits locais a partir das tags Falcon. Os diffs 05 e 06 complementam as quatro comparações anteriores. O Gradle 7.6 não resolveu o plugin Spotless 6.12.0. Compilamos as classes alteradas com ECJ sobre os JARs do Besu 23.4.1. O Mockito exigiu o agente Byte Buddy e a execução ampliada exigiu os recursos de testutil. Os resultados após os ajustes estão no [relatório da etapa](SLH_DSA.md). Os registros anteriores descrevem a campanha original.

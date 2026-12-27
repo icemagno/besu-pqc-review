@@ -1,0 +1,15 @@
+df3d0b348f1fe806bdddcb10fa4ae63c6679e9888d4bc7055f09848517976aa3  deps/assertj-core-3.24.2.jar
+c7bec54b7b5588b5967e870341091c5691181d954cf2039f1bf0a6eeb837473b  deps/auto-service-annotations-1.0.1.jar
+2d23b79211fdd19036f6940cc783543779320aaf86f38d6e385a2ff26da41272  deps/awaitility-4.2.0.jar
+7ae2b39ac230be9e3e09ce020406c017ff8ceba06eaf078c62a88c218a0ff2b4  deps/byte-buddy-1.14.4.jar
+fbd1ab3db43c6c78b8804908cb95b656517f5c82e7fde8d255d8bdceef412d70  deps/byte-buddy-agent-1.14.4.jar
+770cd903fa7b604d1f7ef7ba17f84108667294b2b478be8ed1af3bffb4ae0018  deps/commons-text-1.10.0.jar
+2595a2f9768264e19878299dc77390247e5009dfc8ca488b894ea4688d1dcc4e  deps/docker-java-api-3.3.0.jar
+5e62846a89f05cd78cd9c1a553f340d002458380c320455dd1f8fc5497a8a1c1  deps/hamcrest-2.2.jar
+a1de557821293ce903c213c694165fff532cf92081bac4238b9e05b35f04f43f  deps/junit-platform-console-standalone-1.10.2.jar
+37f4dbaed25ffa6bdedaba78746c449e224b105d56fcedee8755936642d992a8  deps/mockito-core-5.3.1.jar
+4c03597417abe6ad2d30d5d4c17d0c1b001b848c2880d0c70be77cca3d553c62  deps/mockito-junit-jupiter-5.3.1.jar
+02dfd0b0439a5591e35b708ed2f5474eb0948f53abf74637e959b8e4ef69bfeb  deps/objenesis-3.3.jar
+885549ad5f16db46ff7c87a3d23a38c46b804b8eef269288785fe6a6e687312d  deps/testcontainers-1.18.0.jar
+97c566b120009c203a2fc8b291f4a9adbc171cf1ccb70f06f6b4e1828c00ce8e  ecj-3.38.0.jar
+8726860e144f273fdf23bc509d1db983e7678bc0a67423b1da225d1af51158d0  B1.3/tools/liboqs/liboqs-java-0.3.0.jar

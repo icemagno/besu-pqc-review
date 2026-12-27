@@ -1,0 +1,3 @@
+ML-DSA-44 pk=1312 sig=2420 valida=true adulterada=false
+Falcon-512 pk=897 sig=656 valida=true adulterada=false
+SLH_DSA_PURE_SHA2_128F pk=32 sig=17088 valida=true adulterada=false

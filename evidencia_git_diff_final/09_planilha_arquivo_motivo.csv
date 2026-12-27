@@ -29,3 +29,13 @@ B2.1 -> B2.2;crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/Fa
 B2.1 -> B2.2;crypto/algorithms/src/main/resources/META-INF/services/org.hyperledger.besu.crypto.aaac.PqcSignatureProvider;Modificado;crypto:algorithms (registro SPI);+1 linha: registro do FalconProvider
 B2.1 -> B2.2;crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/FalconProviderTest.java;Criado;crypto:algorithms (teste);Teste equivalente ao FalconSignerTest, via interface
 B2.1 -> B2.2;ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java;Modificado;ethereum:core (teste);Teste existente parametrizado para ML-DSA-44 e Falcon-512 (os dois coexistem)
+B1.2 -> B1.3;besu/src/main/java/org/hyperledger/besu/cli/BesuCommand.java;Modificado;besu;Seleciona SLH-DSA-SHA2-128f na CLI
+B1.2 -> B1.3;crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java;Modificado;crypto:algorithms;Mantém o estado de ativação de SLH-DSA
+B1.2 -> B1.3;crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SlhDsaSigner.java;Criado;crypto:algorithms;Gera chaves e assina via JNI
+B1.2 -> B1.3;crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/SlhDsaSignerTest.java;Criado;crypto:algorithms (teste);Confere tamanhos, assinatura, mensagem e chave
+B1.2 -> B1.3;ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidator.java;Modificado;ethereum:core;Valida o comprimento fixo e verifica a assinatura
+B1.2 -> B1.3;ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java;Modificado;ethereum:core (teste);Valida os quatro casos do cabeçalho com SLH-DSA
+B2.2 -> B2.3;crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/SlhDsaProvider.java;Criado;crypto:algorithms;Implementa o provedor e declara tamanhos fixos
+B2.2 -> B2.3;crypto/algorithms/src/main/resources/META-INF/services/org.hyperledger.besu.crypto.aaac.PqcSignatureProvider;Modificado;crypto:algorithms;Registra o provedor no ServiceLoader
+B2.2 -> B2.3;crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/SlhDsaProviderTest.java;Criado;crypto:algorithms (teste);Confere tamanhos e comportamento do provedor
+B2.2 -> B2.3;ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java;Modificado;ethereum:core (teste);Amplia os quatro testes parametrizados para o terceiro algoritmo

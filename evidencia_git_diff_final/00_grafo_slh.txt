@@ -1,0 +1,9 @@
+* 77086c7 B2.3 - SLH-DSA-SHA2-128f (sandbox)
+* f95ef34 B2.2: troca ML-DSA-44 -> Falcon-512 via AAAC (novo provider)
+* 604a6d3 B2.1: integracao ML-DSA-44 via AAAC (4 padroes)
+| * 20b407d B1.3 - SLH-DSA-SHA2-128f (sandbox)
+| * 90cde57 B1.2: troca ML-DSA-44 -> Falcon-512 na integracao direta
+| * 2733774 B1.1: integracao direta ML-DSA-44 (sem AAAC)
+|/
+* 0877308 B0: especificacao do experimento e diario de execucao
+* 470912e Infraestrutura: executor de testes em Linux sobre commit exato (tools/run-tests.sh)

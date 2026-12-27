@@ -52,3 +52,23 @@ Core = arquivo que ja existia no Besu 23.4.1 upstream; Extensao = arquivo criado
 | `crypto/algorithms/src/main/resources/META-INF/services/org.hyperledger.besu.crypto.aaac.PqcSignatureProvider` | Modificado | crypto:algorithms | recurso (registro SPI) | Extensao | 1 | 0 |
 | `crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/FalconProviderTest.java` | Criado | crypto:algorithms | teste | Extensao | 58 | 0 |
 | `ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java` | Modificado | ethereum:core | teste | Extensao | 20 | 18 |
+
+## B1.2 -> B1.3 (Segunda troca direta)
+
+| Arquivo | Criado/Modificado | Modulo | Tipo | Core ou Extensao | + | - |
+|---|---|---|---|---|---|---|
+| `besu/src/main/java/org/hyperledger/besu/cli/BesuCommand.java` | Modificado | besu | producao | Core | 4 | 4 |
+| `crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java` | Modificado | crypto:algorithms | producao | Core | 11 | 11 |
+| `crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SlhDsaSigner.java` | Criado | crypto:algorithms | producao | Extensao | 60 | 0 |
+| `crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/SlhDsaSignerTest.java` | Criado | crypto:algorithms | teste | Extensao | 60 | 0 |
+| `ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidator.java` | Modificado | ethereum:core | producao | Core | 12 | 13 |
+| `ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java` | Modificado | ethereum:core | teste | Extensao | 7 | 7 |
+
+## B2.2 -> B2.3 (Segunda troca AAAC)
+
+| Arquivo | Criado/Modificado | Modulo | Tipo | Core ou Extensao | + | - |
+|---|---|---|---|---|---|---|
+| `crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/aaac/SlhDsaProvider.java` | Criado | crypto:algorithms | producao | Extensao | 71 | 0 |
+| `crypto/algorithms/src/main/resources/META-INF/services/org.hyperledger.besu.crypto.aaac.PqcSignatureProvider` | Modificado | crypto:algorithms | recurso (registro SPI) | Extensao | 1 | 0 |
+| `crypto/algorithms/src/test/java/org/hyperledger/besu/crypto/aaac/SlhDsaProviderTest.java` | Criado | crypto:algorithms | teste | Extensao | 58 | 0 |
+| `ethereum/core/src/test/java/org/hyperledger/besu/ethereum/mainnet/BlockHeaderValidatorPqcTest.java` | Modificado | ethereum:core | teste | Extensao | 4 | 4 |

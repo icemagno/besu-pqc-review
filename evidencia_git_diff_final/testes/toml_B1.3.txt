@@ -1,0 +1,43 @@
+B1.3 overlay=
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+Failures (1):
+  JUnit Vintage:BesuCommandTest:tomlThatConfiguresEverythingExceptPermissioningToml
+    MethodSource [className = 'org.hyperledger.besu.cli.BesuCommandTest', methodName = 'tomlThatConfiguresEverythingExceptPermissioningToml', methodParameterTypes = '']
+    => java.lang.AssertionError:
+Expecting empty but was: ["--pqc-signature-algorithm"]
+       org.hyperledger.besu.cli.BesuCommandTest.tomlThatConfiguresEverythingExceptPermissioningToml(BesuCommandTest.java:853)
+       java.base/java.lang.reflect.Method.invoke(Unknown Source)
+       org.mockito.internal.runners.DefaultInternalRunner$1$1.evaluate(DefaultInternalRunner.java:55)
+       org.mockito.internal.runners.DefaultInternalRunner$1.run(DefaultInternalRunner.java:100)
+       org.mockito.internal.runners.DefaultInternalRunner.run(DefaultInternalRunner.java:107)
+       org.mockito.internal.runners.StrictRunner.run(StrictRunner.java:41)
+       org.mockito.junit.MockitoJUnitRunner.run(MockitoJUnitRunner.java:163)
+
+Test run finished after 3219 ms
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         1 tests failed          ]
+
+status=1
+B1.3 overlay=sim
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+Test run finished after 3168 ms
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+status=0

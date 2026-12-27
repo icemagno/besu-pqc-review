@@ -3,7 +3,9 @@
 **Experimento:** integração direta (B1) × integração orientada pelo AAAC (B2) no Hyperledger Besu 23.4.1.
 Introdução de ML-DSA-44 e troca para Falcon-512.
 **Data:** 10/12/2026.
-**Escopo:** apenas o experimento estrutural (métricas `git diff`). SLH-DSA e desempenho (Tabelas 1 e 2
+**Adendo de 27/12/2026.** [Segunda troca, resultados e evidências](SLH_DSA.md). A comparação histórica abaixo permanece identificada pela data original.
+
+**Escopo da campanha inicial:** apenas o experimento estrutural (métricas `git diff`). SLH-DSA e desempenho (Tabelas 1 e 2
 do manuscrito) não fazem parte da missão e não foram medidos aqui.
 
 ---
@@ -127,8 +129,7 @@ arquivo Java de produção; o B2.1, 5. Só os cabeçalhos somam 14 linhas no B1.
 - que o AAAC reduz linhas ou arquivos na integração inicial. Não reduz, nem na contagem bruta nem na
   efetiva;
 - que o custo inicial já se pagou. Com a única troca medida, o acumulado de produção (inicial + troca),
-  em linhas efetivas, é 145 no B1 e 248 no B2 (203 sem o adaptador ECDSA). Uma segunda troca não foi
-  implementada, então não há medida de quando o custo se paga.
+  em linhas efetivas, é 145 no B1 e 248 no B2 (203 sem o adaptador ECDSA). Com a segunda troca medida em 27/12, os totais chegam a 211 e 288, incluindo o adaptador ECDSA.
 
 O que já se paga na primeira troca é o **isolamento do núcleo**: 0 arquivos preexistentes do Besu
 reeditados, contra 3.
@@ -165,7 +166,7 @@ de verdade.
 | Redução de 75,0% nos arquivos afetados na troca | **Só em produção** (4 × 1). Com testes, 50,0% |
 | Redução de 97,3% na superfície textual da troca | **Não se sustenta**: 11,6% (todos os `*.java`) ou 38,3% (produção) |
 | Na integração inicial, o AAAC afeta menos arquivos (−50%) e linhas (−29,5%) | **Não se sustenta**: o AAAC afeta mais (11 × 6 arquivos; 760 × 298 linhas; 208 × 79 linhas efetivas de produção). A diferença é o adaptador ECDSA mais o custo fixo da estrutura (seção 3.3) |
-| Segunda evolução Falcon-512 → SLH-DSA-SHA2-128f (95,5%) | **Sem base**: não existe implementação nem diff dessa etapa, nem no repositório antigo nem neste |
+| Segunda evolução Falcon-512 → SLH-DSA-SHA2-128f (95,5%) | Valor antigo sem suporte. [A nova medição](SLH_DSA.md) registra redução de 38,26% nas linhas Java brutas de produção |
 
 O próprio manuscrito já diz que "interfaces, adaptadores e pontos de extensão possuem custo próprio"
 (seção 7.3). Os dados novos confirmam isso de forma quantitativa.

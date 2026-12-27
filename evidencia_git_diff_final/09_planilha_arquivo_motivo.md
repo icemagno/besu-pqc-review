@@ -52,3 +52,26 @@ Uma linha por arquivo alterado em cada comparacao. Os arquivos conferem exatamen
 | `org.hyperledger.besu.crypto.aaac.PqcSignatureProvider` | Modificado | crypto:algorithms (registro SPI) | +1 linha: registro do FalconProvider |
 | `FalconProviderTest.java` | Criado | crypto:algorithms (teste) | Teste equivalente ao FalconSignerTest, via interface |
 | `BlockHeaderValidatorPqcTest.java` | Modificado | ethereum:core (teste) | Teste existente parametrizado para ML-DSA-44 e Falcon-512 (os dois coexistem) |
+
+
+## B1.2 -> B1.3
+
+| Arquivo | Criado/Modificado | Modulo | Motivo |
+|---|---|---|---|
+| `BesuCommand.java` | Modificado | besu | Seleciona SLH-DSA-SHA2-128f na CLI |
+| `SignatureAlgorithmFactory.java` | Modificado | crypto:algorithms | Mantém o estado de ativação de SLH-DSA |
+| `SlhDsaSigner.java` | Criado | crypto:algorithms | Gera chaves e assina via JNI |
+| `SlhDsaSignerTest.java` | Criado | crypto:algorithms (teste) | Confere tamanhos, assinatura, mensagem e chave |
+| `BlockHeaderValidator.java` | Modificado | ethereum:core | Valida o comprimento fixo e verifica a assinatura |
+| `BlockHeaderValidatorPqcTest.java` | Modificado | ethereum:core (teste) | Valida os quatro casos do cabeçalho com SLH-DSA |
+
+
+
+## B2.2 -> B2.3
+
+| Arquivo | Criado/Modificado | Modulo | Motivo |
+|---|---|---|---|
+| `SlhDsaProvider.java` | Criado | crypto:algorithms | Implementa o provedor e declara tamanhos fixos |
+| `org.hyperledger.besu.crypto.aaac.PqcSignatureProvider` | Modificado | crypto:algorithms | Registra o provedor no ServiceLoader |
+| `SlhDsaProviderTest.java` | Criado | crypto:algorithms (teste) | Confere tamanhos e comportamento do provedor |
+| `BlockHeaderValidatorPqcTest.java` | Modificado | ethereum:core (teste) | Amplia os quatro testes parametrizados para o terceiro algoritmo |

@@ -1,0 +1,73 @@
+JUnit Console | B1.3 | sumários e falhas
+== crypto:algorithms
+Test run finished after 267780 ms
+[        26 containers found      ]
+[         0 containers skipped    ]
+[        26 containers started    ]
+[         0 containers aborted    ]
+[        26 containers successful ]
+[         0 containers failed     ]
+[       128 tests found           ]
+[         0 tests skipped         ]
+[       128 tests started         ]
+[         0 tests aborted         ]
+[       128 tests successful      ]
+[         0 tests failed          ]
+
+== ethereum:core
+Test run finished after 194627 ms
+[       422 containers found      ]
+[         0 containers skipped    ]
+[       422 containers started    ]
+[         0 containers aborted    ]
+[       422 containers successful ]
+[         0 containers failed     ]
+[       941 tests found           ]
+[       122 tests skipped         ]
+[       819 tests started         ]
+[         0 tests aborted         ]
+[       819 tests successful      ]
+[         0 tests failed          ]
+
+== besu
+Failures (1):
+  JUnit Vintage:BesuCommandTest:tomlThatConfiguresEverythingExceptPermissioningToml
+    MethodSource [className = 'org.hyperledger.besu.cli.BesuCommandTest', methodName = 'tomlThatConfiguresEverythingExceptPermissioningToml', methodParameterTypes = '']
+    => java.lang.AssertionError:
+Expecting empty but was: ["--pqc-signature-algorithm"]
+       org.hyperledger.besu.cli.BesuCommandTest.tomlThatConfiguresEverythingExceptPermissioningToml(BesuCommandTest.java:853)
+       java.base/java.lang.reflect.Method.invoke(Unknown Source)
+       org.mockito.internal.runners.DefaultInternalRunner$1$1.evaluate(DefaultInternalRunner.java:55)
+       org.mockito.internal.runners.DefaultInternalRunner$1.run(DefaultInternalRunner.java:100)
+       org.mockito.internal.runners.DefaultInternalRunner.run(DefaultInternalRunner.java:107)
+       org.mockito.internal.runners.StrictRunner.run(StrictRunner.java:41)
+       org.mockito.junit.MockitoJUnitRunner.run(MockitoJUnitRunner.java:163)
+
+Test run finished after 82601 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[       348 tests found           ]
+[         0 tests skipped         ]
+[       348 tests started         ]
+[         0 tests aborted         ]
+[       347 tests successful      ]
+[         1 tests failed          ]
+
+Demais classes do cliente
+Test run finished after 88652 ms
+[        59 containers found      ]
+[         0 containers skipped    ]
+[        59 containers started    ]
+[         0 containers aborted    ]
+[        59 containers successful ]
+[         0 containers failed     ]
+[       352 tests found           ]
+[         0 tests skipped         ]
+[       352 tests started         ]
+[         0 tests aborted         ]
+[       352 tests successful      ]
+[         0 tests failed          ]

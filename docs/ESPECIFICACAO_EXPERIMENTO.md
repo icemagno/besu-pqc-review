@@ -1,6 +1,6 @@
 # Especificação do Experimento Estrutural B0 / B1 / B2
 
-Este documento é anterior a qualquer implementação (está no commit `B0`). Ele fixa o que B1 e B2 devem
+A especificação original consta do commit `B0`. A presente versão registra também a extensão de 27/12/2026. Ele fixa o que B1 e B2 devem
 fazer, para que os dois cenários sejam funcionalmente equivalentes e a comparação meça apenas a
 diferença de organização arquitetural.
 
@@ -57,8 +57,12 @@ A liboqs só é importada dentro dos providers.
 | `B1.2` | B1.1 + troca para Falcon-512. |
 | `B2.1` | B0 + integração AAAC ML-DSA-44 (ramo independente do B1). |
 | `B2.2` | B2.1 + troca para Falcon-512. |
+| `B1.3` | B1.2 + troca direta para SLH-DSA-SHA2-128f. |
+| `B2.3` | B2.2 + provedor SLH-DSA-SHA2-128f. |
 
-Depois de congelados os cinco estados, o código não é mais alterado: só se mede
+A extensão de 27/12 aplica R1–R7 à segunda troca. A implementação anterior permanece nas duas árvores. [Método e testes](SLH_DSA.md).
+
+Depois de congelados os sete estados, o código não é mais alterado: só se mede
 (Orientação de Coleta, "Regra final").
 
 ## 5. Métricas

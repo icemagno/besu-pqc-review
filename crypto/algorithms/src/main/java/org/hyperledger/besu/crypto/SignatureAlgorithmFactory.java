@@ -24,7 +24,7 @@ public class SignatureAlgorithmFactory {
   private static final Logger LOG = LoggerFactory.getLogger(SignatureAlgorithmFactory.class);
 
   private static SignatureAlgorithm instance = null;
-  private static boolean falconEnabled = false;
+  private static boolean slhDsaEnabled = false;
 
   private SignatureAlgorithmFactory() {}
 
@@ -84,22 +84,22 @@ public class SignatureAlgorithmFactory {
     instance = null;
   }
 
-  /** Enables the Falcon-512 post-quantum block evidence. */
-  public static void enableFalcon() {
-    falconEnabled = true;
+  /** Enables the SLH_DSA_PURE_SHA2_128F post-quantum block evidence. */
+  public static void enableSlhDsa() {
+    slhDsaEnabled = true;
   }
 
-  /** Disables the Falcon-512 post-quantum block evidence. */
-  public static void disableFalcon() {
-    falconEnabled = false;
+  /** Disables the SLH_DSA_PURE_SHA2_128F post-quantum block evidence. */
+  public static void disableSlhDsa() {
+    slhDsaEnabled = false;
   }
 
   /**
-   * Whether the Falcon-512 post-quantum block evidence is enabled.
+   * Whether the SLH_DSA_PURE_SHA2_128F post-quantum block evidence is enabled.
    *
-   * @return true if Falcon-512 is enabled
+   * @return true if SLH_DSA_PURE_SHA2_128F is enabled
    */
-  public static boolean isFalconEnabled() {
-    return falconEnabled;
+  public static boolean isSlhDsaEnabled() {
+    return slhDsaEnabled;
   }
 }

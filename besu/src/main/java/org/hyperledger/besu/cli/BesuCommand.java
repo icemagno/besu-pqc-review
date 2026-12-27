@@ -1241,7 +1241,7 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
   @Option(
       names = {"--pqc-signature-algorithm"},
       paramLabel = "<STRING>",
-      description = "Post-quantum block evidence algorithm (supported: Falcon-512; empty = disabled)",
+      description = "Post-quantum block evidence algorithm (supported: SLH_DSA_PURE_SHA2_128F; empty = disabled)",
       arity = "1")
   private String pqcSignatureAlgorithm = "";
 
@@ -3422,12 +3422,12 @@ public class BesuCommand implements DefaultCommandValues, Runnable {
   }
 
   private void instantiateSignatureAlgorithmFactory() {
-    if ("Falcon-512".equals(pqcSignatureAlgorithm)) {
-      SignatureAlgorithmFactory.enableFalcon();
+    if ("SLH_DSA_PURE_SHA2_128F".equals(pqcSignatureAlgorithm)) {
+      SignatureAlgorithmFactory.enableSlhDsa();
     } else if (!pqcSignatureAlgorithm.isEmpty()) {
       throw new ParameterException(
           this.commandLine,
-          "Unsupported --pqc-signature-algorithm: " + pqcSignatureAlgorithm + " (supported: Falcon-512)");
+          "Unsupported --pqc-signature-algorithm: " + pqcSignatureAlgorithm + " (supported: SLH_DSA_PURE_SHA2_128F)");
     }
     if (SignatureAlgorithmFactory.isInstanceSet()) {
       return;
